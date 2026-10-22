@@ -8,7 +8,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
-    "total-recall-brain": "^3.35.0"
+    "total-recall-brain": "3.40.1"
   },
   "license": "MIT"
 }
