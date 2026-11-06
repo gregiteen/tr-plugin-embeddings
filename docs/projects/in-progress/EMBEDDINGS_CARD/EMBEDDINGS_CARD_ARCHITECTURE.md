@@ -1,0 +1,87 @@
+# EMBEDDINGS_CARD — Architecture
+
+> **Project Prefix**: `EMBEDDINGS_CARD`
+> **Kanban State**: 🏗️ In Progress
+> **Author**: Antigravity
+> **Date**: 2026-10-25
+> **Based on audit**: `EMBEDDINGS_CARD_AUDIT.md` (Complete, `b638cb2ff51e0e7598f3bbda8e24fde1fde54bf8`)
+
+---
+
+## 1. System Overview
+The Embeddings Card (`<tr-embeddings-card>`) runs inside an isolated iframe sandbox managed by Total Recall. It communicates with the host system via `host.run()`, loading structured vector coverage, local model inventory, and benchmark figures directly from CLI operations.
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Total Recall Host (PluginPanel iframe sandbox)              │
+│                                                             │
+│  <tr-embeddings-card> Custom Element                        │
+│  ┌─────────────────────────┐  ┌──────────────────────────┐  │
+│  │ Semantic Coverage Gauge │  │ Local Model Roster       │  │
+│  │ (Circular SVG Arc Meter)│  │ (Dimensions, On-Device)  │  │
+│  └────────────┬────────────┘  └─────────────┬────────────┘  │
+│               │                             │               │
+│  ┌────────────┴────────────┐  ┌─────────────┴────────────┐  │
+│  │ Benchmark Latency Meter │  │ Invariant Shield Badge   │  │
+│  │ (Per-Embedding Timing)  │  │ (Strict On-Device Rules) │  │
+│  └────────────┬────────────┘  └─────────────┬────────────┘  │
+└───────────────┼─────────────────────────────┼───────────────┘
+                │ host.run('coverage', ['--json'])
+                ▼
+┌─────────────────────────────────────────────────────────────┐
+│ Total Recall Vector Engine                                  │
+│  - SQLite vector tables (embeddings.db)                     │
+│  - Local on-device runner (nomic-embed-text)                │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## 2. Component Structure
+The Web Component uses open Shadow DOM:
+1. **Brand Header:** Bespoke typographic badge (`[VECTOR//SPACE]`), strict locality badge, and active model tag.
+2. **Coverage Arc Gauge:** Responsive SVG gauge rendering percentage of memory vault nodes indexed in vector space.
+3. **Model Weight Deck:** Grid of available local models displaying name, context length, vector dimension, and download status.
+4. **Latency & Benchmark Meter:** Live milliseconds counter measuring on-device vector projection speed.
+
+## 3. Data Flow & Contract Parsing
+The card queries coverage via:
+```javascript
+const coverage = await this.host.run('coverage', ['--json']);
+```
+The incoming JSON structure follows:
+```typescript
+interface VectorCoverage {
+  percentage: number;
+  totalNodes: number;
+  embeddedNodes: number;
+  model: string;
+  dimensions: number;
+  locality: 'on-device' | 'remote';
+}
+```
+If operations fail, the interface renders fail-closed dashes (`—`) without fabricating mock figures.
+
+## 4. Design System Tokens
+All styling binds directly to standard theme properties:
+- Background: `var(--bg-secondary, #07171d)`
+- Text Primary: `var(--text-primary, #ecfeff)`
+- Text Secondary: `var(--text-secondary, #67e8f9)`
+- Border Line: `var(--border, #164e63)`
+- Accent Brand: `var(--card-accent, #06b6d4)`
+- Success Tone: `var(--tone-ok, #10b981)`
+- Warning Tone: `var(--tone-warn, #f59e0b)`
+- Danger Tone: `var(--tone-danger, #ef4444)`
+All interactive elements maintain 44px minimum touch targets and respond to `prefers-reduced-motion` media queries.
+
+## CLI and index boundary
+
+The provider adapter reports endpoint identity, locality, authenticated availability, capabilities and measured vector dimensions. The Total Recall index owner reports compatible nodes and stale or unreadable rows for the selected brain. The plugin combines those responses for CLI and card, while the vault remains the source of record. The pull operation owns its resource scope and timeout. Keep benchmark inputs separate from vault data.
+
+### Decision 2026-11-05: mirror core rules, do not import core at runtime
+
+Core's `ollama-embeddings.mjs` and `vault.mjs` import `logger.mjs`, which imports `config.mjs` and loads the auth owner. The plugin child must not unlock credentials to answer a read-only status, so the plugin mirrors these core rules, citing `total-recall-brain@3.42.1`:
+
+- **Endpoint** (`ollama-embeddings.mjs` `resolveOllamaEndpoint`): `TR_OLLAMA_URL`, then `OLLAMA_HOST`, then loopback. The first endpoint whose `/api/tags` returns a `models` array wins.
+- **Model** (`selectEmbeddingModel`): only a declared `embedding` capability counts, with no name hint. The family-scoped `<family>.embedding_length` must equal 768. `TR_OLLAMA_EMBED_MODEL` is preferred when viable; otherwise the smallest viable model wins.
+- **Locality**: a loopback endpoint is `local`. Any other host is `remote`, meaning text leaves this host. With no viable model, core falls through to hosted providers whose keys come from the auth owner (`config.mjs:131-143`). The plugin reports that as `hosted_fallback: "unknown"` and never infers it from ambient variable names. `TR_EMBEDDINGS_DISABLED=1` is `disabled`.
+- **Coverage** (`vault.mjs` `loadNodes`, `embeddings.mjs` `nodeToEmbedText`/`buildEmbeddingsIndex`): the denominator is `type: memory|plugin_record` nodes, parsed with the same SSSS frontmatter parser and skipping dot directories and `proposals/`. A row is compatible only when its slug is active, its vector is 768 finite numbers, and its `content_sha256` equals sha256 of the core embed text. Every other row is counted as stale, mismatched or orphaned, and active nodes without a row are missing. The database is opened read-only through `node:sqlite`.
+- **Benchmark/pull**: the documented `/api/embed` and `/api/pull` run against the resolved endpoint and are reported by name. Pull requires an explicit model and declares `timeout_ms` so the host runner (30 s default) does not kill it. The benchmark validates each vector's width. Core's own build still posts to the legacy `/api/embeddings`, a core gap recorded in the tracker.

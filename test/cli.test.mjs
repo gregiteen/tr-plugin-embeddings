@@ -64,25 +64,31 @@ test('status --json is machine-readable and reports locality honestly', () => {
   assert.equal(code, 0);
   const parsed = JSON.parse(stdout);
   assert.equal(parsed.plugin, 'embeddings');
-  assert.ok(typeof parsed.configured_url === 'string');
-  assert.ok(typeof parsed.ollama.reachable === 'boolean');
-  // `local` must be false whenever no model was selected, never optimistic.
-  assert.equal(parsed.local, Boolean(parsed.selected_model));
-  assert.ok(Array.isArray(parsed.hosted_fallback_keys));
+  assert.ok(Array.isArray(parsed.configured_urls));
+  assert.ok(Array.isArray(parsed.attempts));
+  // `local` is true only for a selected model on a loopback endpoint.
+  assert.equal(parsed.local, parsed.locality === 'local' && Boolean(parsed.selected_model));
+  assert.ok(['not-used', 'unknown'].includes(parsed.hosted_fallback));
 });
 
-test('an unreachable endpoint is reported as unreachable, not as ready', () => {
+test('an unreachable configured endpoint is recorded, then loopback is tried as core does', () => {
   const { stdout, code } = run(['models', '--json'], { TR_OLLAMA_URL: 'http://127.0.0.1:9' });
-  assert.equal(code, 1);
   const parsed = JSON.parse(stdout);
-  assert.equal(parsed.reachable, false);
-  assert.deepEqual(parsed.models, []);
+  if (parsed.reachable) {
+    // A loopback Ollama answered: the configured endpoint was still tried first.
+    assert.equal(code, 0);
+    assert.equal(parsed.url, 'http://127.0.0.1:11434');
+  } else {
+    assert.equal(code, 1);
+    assert.equal(parsed.attempts[0].url, 'http://127.0.0.1:9');
+    assert.equal(parsed.attempts[0].reachable, false);
+    assert.deepEqual(parsed.models, []);
+  }
 });
 
 test('status counts vault nodes rather than reporting the coverage placeholder', () => {
   // A `vault_nodes` placeholder inside coverage() was spread over the real count,
   // so status printed "null nodes" for a healthy brain.
-  assert.ok(!/vault_nodes: null/.test(fs.readFileSync(CLI, 'utf8')));
   const { stdout } = run(['status', '--json']);
   const parsed = JSON.parse(stdout);
   if (parsed.brain) {

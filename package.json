@@ -1,13 +1,14 @@
 {
   "name": "tr-plugin-embeddings",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "type": "module",
   "description": "Local embedding model management: provider/model status, benchmark, index build and coverage",
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "ssss": "ssss"
   },
   "devDependencies": {
-    "total-recall-brain": "3.41.2"
+    "total-recall-brain": "3.42.1"
   },
   "license": "MIT",
   "files": [
@@ -16,5 +17,11 @@
     "README.md",
     "LICENSE",
     "ui/"
-  ]
+  ],
+  "dependencies": {
+    "@gregiteen/ssss-cli": "0.14.4"
+  },
+  "overrides": {
+    "@ssss/cli": "npm:@gregiteen/ssss-cli@0.14.4"
+  }
 }
