@@ -1,0 +1,7 @@
+{
+  "updatedAt": "2026-11-04T21:00:46.219Z",
+  "command": "init",
+  "model": "deepseek/deepseek-chat",
+  "status": "interrupted",
+  "language": "en"
+}
