@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/projects/embeddings_card.md": {
+      "pageVersion": "sha256:21e228e94410c7cca548d9143c41cbcd27b5c419fa57a5c2e99d8b350befccfc",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "e761f8b7-a909-40ce-a72f-aa9ee244ff34",
+      "gitHead": "8557680d483e9b5bfa1160232d74d4654a432b79",
+      "sourceFingerprint": "sha256:b82a1f7acf0c8d7cb9546c10f7d737a00578dabebd0477a80bcd1fd663b604df"
+    }
+  }
+}

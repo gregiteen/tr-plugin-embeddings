@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:21e228e94410c7cca548d9143c41cbcd27b5c419fa57a5c2e99d8b350befccfc",
+  "claims": [
+    {
+      "id": "claim_ca09be6bf3654b84a1835097f6af529e",
+      "statement": "The Embeddings Card web component (<tr-embeddings-card>) operates in an iframe sandbox and communicates with Total Recall via host.run() commands.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:5942218000207faf223779f21217c0fc3907c99b1441b3bfe53dfb9208991dd7"
+        }
+      ]
+    },
+    {
+      "id": "claim_8093b299200443b7bfc17749c1de0671",
+      "statement": "The card displays semantic coverage data through a custom SVG gauge and replaces legacy terminal output elements with structured displays for model status and benchmarks.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:5942218000207faf223779f21217c0fc3907c99b1441b3bfe53dfb9208991dd7"
+        },
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md",
+          "version": "repo-file-v1:sha256:b258d177700ca63152c8b024c7911ac8dca83b4b741f31a6104a6f4cf85a0eff"
+        }
+      ]
+    },
+    {
+      "id": "claim_27608fbe04d24e05bd9227d66ca33ffd",
+      "statement": "System validation includes unit tests, record verification, and visual inspection across different viewports before release.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md",
+          "version": "repo-file-v1:sha256:d3b3b6c02cb51642f0400eb3b962597a141a01d91576a896f681fd904c2948df"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cd577e337134059b7311477a3684be3",
+      "statement": "The plugin maintains strict local-only vector processing by mirroring (but not importing) core selection rules and validating benchmark results.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:5942218000207faf223779f21217c0fc3907c99b1441b3bfe53dfb9208991dd7"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-04T21:00:46.217Z"
+  }
+}
