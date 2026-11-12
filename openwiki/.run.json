@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "runId": "9cea35a7-9435-4c0a-bea6-52b6087a0185",
+  "mode": "update",
+  "phase": "generating",
+  "startedAt": "2026-11-12T20:58:57.103Z",
+  "language": "en",
+  "languageChanged": false,
+  "requiredRewritePages": [],
+  "initialPages": [
+    "/openwiki/projects/embeddings_card.md",
+    "/openwiki/quickstart.md"
+  ],
+  "sourceFingerprint": "sha256:a431853b2bf61e82e772e3e06ed5def874033ec661fc23e0df021a4af38adf6d",
+  "targetGitHead": "9520046608105728d27899abe331ff3f8af2db6f",
+  "actor": {
+    "producerActor": "openwiki/0.7.3",
+    "metadataModel": "deepseek/deepseek-chat"
+  },
+  "previousLastUpdate": {
+    "updatedAt": "2026-11-10T18:06:36.117Z",
+    "command": "update",
+    "gitHead": "dab749a816614084d45cc90169b30c2d5688d82d",
+    "model": "deepseek/deepseek-chat",
+    "status": "complete",
+    "language": "en"
+  },
+  "baseGitHead": "dab749a816614084d45cc90169b30c2d5688d82d",
+  "beforeContentSnapshot": "b2fb72acb56ff5410b90194fb744dff98f43c796d81d96b7e06437bcb8710934",
+  "preparedWiki": {
+    "generatedProvenance": [
+      {
+        "page": "/openwiki/projects/embeddings_card.md",
+        "bodyHash": "7b56e0ef7be73aed7d97770575ac9de437660303baa71b6249b2b4362be90817",
+        "generated": {
+          "by": "openwiki/0.7.3",
+          "at": "2026-11-04T21:00:46.217Z"
+        }
+      },
+      {
+        "page": "/openwiki/quickstart.md",
+        "bodyHash": "f86dc327c1817844ffabf917aec7b16c6d14415b09ded7d00527436527e6700b",
+        "generated": {
+          "by": "openwiki/0.7.3",
+          "at": "2026-11-10T02:31:45.228Z"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "pages": [
+      {
+        "id": "c0e2ddf2-286a-47eb-9e6c-b19fd845d94f",
+        "path": "/openwiki/architecture/agent-runtime.md",
+        "title": "Agent Runtime",
+        "purpose": "Document the runtime environment and execution flow of agents, including initialization, execution, and termination.",
+        "seedPaths": [
+          "cli.mjs",
+          "package.json",
+          "plugin.json"
+        ],
+        "relatedPages": [
+          "/openwiki/concepts/agents.md",
+          "/openwiki/testing/agent-tests.md",
+          "/openwiki/workflows/agent-interaction.md"
+        ],
+        "instructions": [],
+        "status": "complete",
+        "completedBy": "openwiki/0.7.3"
+      },
+      {
+        "id": "65ec2b58-2eae-4bde-9b23-c6a86cd33dae",
+        "path": "/openwiki/concepts/agents.md",
+        "title": "Agents",
+        "purpose": "Explain the concept of agents in this system, their roles, and how they interact with other components.",
+        "seedPaths": [
+          "AGENTS.md",
+          "INSTRUCTIONS.md",
+          "cli.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/testing/agent-tests.md",
+          "/openwiki/workflows/agent-interaction.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "b6bc9afe-a4a2-4d3c-a978-aa8e0cd274a0",
+        "path": "/openwiki/testing/agent-tests.md",
+        "title": "Agent Tests",
+        "purpose": "Document the testing framework and practices for agents, including unit and integration tests.",
+        "seedPaths": [
+          "cli.mjs",
+          "package.json",
+          "test/"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/concepts/agents.md",
+          "/openwiki/workflows/agent-interaction.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "46889eec-c221-414b-95c7-799d1d0cd68a",
+        "path": "/openwiki/workflows/agent-interaction.md",
+        "title": "Agent Interaction",
+        "purpose": "Describe the workflows and protocols for agent interaction, including message passing and coordination.",
+        "seedPaths": [
+          "AGENTS.md",
+          "INSTRUCTIONS.md",
+          "cli.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/concepts/agents.md",
+          "/openwiki/testing/agent-tests.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "8051b4e2-ad25-4133-bf40-26cc63439523",
+        "path": "/openwiki/quickstart.md",
+        "title": "Quickstart",
+        "purpose": "Guide to navigating the OpenWiki for this repository, providing an overview of the system and routing to key documentation.",
+        "seedPaths": [
+          "AGENTS.md",
+          "INSTRUCTIONS.md",
+          "README.md"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/concepts/agents.md",
+          "/openwiki/workflows/agent-interaction.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      }
+    ],
+    "deletePages": []
+  }
+}

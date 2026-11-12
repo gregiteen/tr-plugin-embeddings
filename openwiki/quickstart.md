@@ -3,9 +3,6 @@ type: guide
 title: OpenWiki Quickstart
 description: A step-by-step guide to understanding and using OpenWiki, the knowledge graph and documentation system integrated with Total Recall.
 tags: [openwiki, documentation, total recall]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-10T02:31:45.228Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
