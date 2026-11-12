@@ -25,6 +25,20 @@ Goal: Establish verified baseline and complete comprehensive repository audit.
 - [ ] Recheck the installed card gauge and verify a fresh bundled consumer.
 - [ ] Verify a permitted real pull and a fresh bundled installation before card sign-off.
 
+## ⏳ Native Home and SSSS UI chunks (H-001–H-006)
+
+- [x] Audit, PRD, Architecture and Plan sections recorded (2026-11-08)
+- [x] Root `DESIGN.md` with frontmatter tokens. `ui/DESIGN.md` now points to it. `ui.design_tokens` set and `DESIGN.md` added to package files
+- [x] `ui/home.js` native Home (`tr-embeddings-home`) set as `ui.home: "home"`
+- [x] `ui/chunks/` blocks for `status`, `models`, `coverage`, `benchmark`, `pull`
+- [x] `auth` declared in `plugin.json`
+- [x] Card fabrications removed (H-005)
+- [x] `test/ui-home-chunks.test.mjs` added
+- [ ] Parent: `npm test` on the Mac mini (not run; no shell this session)
+- [ ] Parent: record validator `--manifest --scaffold` and `npm pack --dry-run --ignore-scripts`
+- [ ] Parent: delete the `ui/DESIGN.md` pointer if the validator forbids a second design file
+- [ ] Parent: verify the host's token variable naming (`--<group>-<name>` assumed) and render the Home at 360, 768 and 1280 px against a live endpoint
+
 ## ✅ Phase 1: Design Documentation & Tokenization (Audit Fixes A-003, A-004)
 Goal: Author DESIGN.md, tokenize styling, and implement accessibility rules.
 
@@ -94,3 +108,12 @@ Goal: Verify live visual rendering on dark dashboard and obtain release approval
 | 2026-11-05T23:10Z | Claude Code | FLEET-01 repair, EMB-B1–B3: recorded the core-parity decision in [Architecture](EMBEDDINGS_CARD_ARCHITECTURE.md#decision-2026-11-05-mirror-core-rules-do-not-import-core-at-runtime) before editing `cli.mjs` and `plugin.json` | Plan updated. Not run in this session (approval-gated): `total-recall` CLI, owner preflight, recall, csearch, and WebFetch of the Ollama docs. Docs evidence is the 2026-11-05 audit review. | this row |
 | 2026-11-05T23:40Z | Claude Code | EMB-B1–B3 source on Mini (`Gregorys-Mac-mini.local`): `cli.mjs` rewritten to mirror core endpoint order, strict-capability 768-dim model selection, pin and smallest-viable choice. Locality is now local/remote/unknown/disabled; hosted fallback is `unknown`, not inferred from env names. Coverage is read-only via `node:sqlite` and classifies compatible/stale/mismatched/orphaned/missing against core `loadNodes` and `nodeToEmbedText`. Benchmark uses `/api/embed` with width checks, neutral text and a 1–20 sample bound under a deadline. Pull requires an explicit model and uses `/api/pull` on the resolved endpoint. `plugin.json` declares `timeout_ms` for pull and benchmark. `ui/card.js` renders null counts as a dash. Added `test/provider-coverage.test.mjs` (loopback Ollama-protocol fixture, disposable brain, isolated HOME); updated `test/cli.test.mjs`. | **Tests NOT run**: `npm test` and `node --test` were approval-gated in this session, so nothing here is verified. EMB-B1–B3 stay open. Remaining: run the suite on the Mini (the core 3.42.1 schema declares subcommand `timeout_ms` at `metadata.plugin.schema.json:116`; checked statically only); run one live local embedding plus bounded benchmark; recheck card gauge numbers against the corrected coverage; core still embeds via legacy `/api/embeddings` (core gap, out of this repo's scope); bundled-install acceptance. | `cli.mjs`, `plugin.json`, `ui/card.js`, `test/provider-coverage.test.mjs`, `test/cli.test.mjs` |
 | 2026-11-05T23:15Z | Codex | Verify the isolated owner suite and installed Mini CLI. Reject upstream models, redirects and pull fallback. | 30 tests pass. Local benchmark returned one valid 768-dimensional vector. Coverage 13/13. Manifest 6 pass, 0 fail, 1 scaffold warning. Real pull, fresh bundle and dashboard remain open. | `test/provider-coverage.test.mjs`, installed `status --json`, `benchmark --count 1 --json` |
+| 2026-11-08T08:12Z | Claude Code | Native Home and SSSS UI chunks (H-001–H-006). Docs: audit, PRD, architecture, plan and tracker sections. Code: root `DESIGN.md` (frontmatter tokens), `ui/DESIGN.md` (pointer), `ui/home.js` (new), `ui/chunks/{status,models,coverage,benchmark,pull}.md` (new), `plugin.json` (`ui.home`, `ui.design_tokens`, home element, `auth`), `package.json` (`files` + `DESIGN.md`), `ui/card.js` (H-005 fabrications removed), `test/ui-home-chunks.test.mjs` (new). | **Not run**: file tools only, no shell. `tr-preflight`, `context`, `recall`, `npm test`, the record validator, `npm pack` and web documentation checks did not run. Token variable naming (`--<group>-<name>`) is an unverified assumption. The parent must run the open gates above. | files listed |
+
+## EMB-RETIRE · Legacy card retirement
+
+- [x] Remove the retired interface and verify the existing Home and package.
+
+2026-11-08 · Codex · EMB-RETIRE. All 34 owner tests and 13 candidate manifest and Home checks passed. The offline package includes the native Home, the root design, and five operation blocks. The existing benchmark source assertion now checks the Home.
+
+2026-11-08T23:22Z · Codex · Authenticated models found the local selected model, coverage reported 1,617 embedded of 1,640 vault nodes at read time, and a one-sample neutral-input benchmark succeeded. No model pull was started. Five page blocks cover 5/5 operations and 61 bindings.

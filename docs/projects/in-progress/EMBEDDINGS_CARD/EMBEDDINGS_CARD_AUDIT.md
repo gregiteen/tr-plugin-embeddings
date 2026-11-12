@@ -123,6 +123,50 @@ The [Ollama model inventory](https://docs.ollama.com/api/tags), [embed request a
 
 Packaging checks: `record.mjs . --manifest --scaffold --json` had 6 passes, 0 failures, and the no-capability warning. Offline `npm pack --dry-run --ignore-scripts --json` listed 7 files including the CLI and manifest. Bundled install acceptance remains open.
 
+## Native Home and SSSS UI chunk audit (2026-11-08)
+
+Workstream inside this project. The projects README allows only one active folder, so no new folder was created. Scope: `plugin.json`, `package.json`, `ui/`, root `DESIGN.md`, `ui/chunks/`, `test/`. Out of scope: other worktrees, core and the host renderer.
+
+**Process note.** This session had file tools only, with no shell. `total-recall tr-preflight`, `context`, `recall`, `npm test`, the record validator and any web lookup could not run. The operator stated that preflight had been acknowledged. Every claim below comes from reading the source in this worktree. The parent must run the gates listed in the tracker.
+
+### Inventory
+
+| Area | Path | State on entry |
+| --- | --- | --- |
+| Operations | `plugin.json` `cli.subcommands` | `status`, `models`, `coverage`, `benchmark` (read). `pull` (write). All JSON. |
+| UI elements | `plugin.json` `ui.elements` | One `kind: card` element (`tr-embeddings-card`). No `ui.home`, no `ui.design_tokens`. |
+| Design tokens | `ui/DESIGN.md` | Tokens in a fenced YAML block, not frontmatter. Still uses the retired `[VECTOR//SPACE]` brand. |
+| Chunks | `ui/chunks/` | Absent. |
+| Auth | `plugin.json` | No `auth` declaration. |
+| Package | `package.json` `files` | Includes `ui/`, omits a root `DESIGN.md`. |
+
+### Verified operation output paths (`cli.mjs`)
+
+| Operation | JSON fields (line) |
+| --- | --- |
+| `status` | `provider`, `endpoint`, `locality`, `local`, `selected_model`, `embedding_dims`, `hosted_fallback`, `reason`, `attempts[]`, `configured_urls[]`, `brain.{dir,state,reason,vault_nodes,parse_errors,rows,embedded,stale,mismatched,orphaned,missing,percent,model,models[],db_bytes}` (`cli.mjs:339-352`, `265-268`) |
+| `models` | `url`, `reachable`, `locality`, `vault_dims`, `selected`, `models[].{name,size,described,embedding_capable,dims,compatible,upstream}`, `attempts[]` when unreachable (`cli.mjs:375,383,143-146`) |
+| `coverage` | `ok`, `brain`, `state`, `reason`, `vault_nodes`, `parse_errors`, `rows`, `embedded`, `stale`, `mismatched`, `orphaned`, `missing`, `percent`, `model`, `models[]`, `db_bytes` (`cli.mjs:500`) |
+| `benchmark` | `ok`, `url`, `locality`, `model`, `dims`, `samples`, `ms_per_embedding`, `min_ms`, `max_ms`, `vault_nodes`, `projected_minutes`. `reason` and `completed` appear on failure (`cli.mjs:475-482`) |
+| `pull` | `ok`, `model`, `url`, `locality`. `reason` and `status` appear on failure (`cli.mjs:395,425`) |
+
+### Findings
+
+| ID | Severity | Finding | Evidence | Disposition |
+| --- | --- | --- | --- | --- |
+| H-001 | P1 | No native Home. The plugin offers only a card face, which cannot show attempts, the model table or the not-usable breakdown, and has no pull control. | `plugin.json:61-75` | fix in this workstream |
+| H-002 | P1 | No portable SSSS UI blocks for any of the five operations. | `ui/chunks/` absent | fix in this workstream |
+| H-003 | P1 | Design tokens are in a fenced block rather than frontmatter. The manifest has no `ui.design_tokens`, and the package has no root `DESIGN.md`. | `ui/DESIGN.md:3-20`, `package.json:14-20` | fix in this workstream |
+| H-004 | P1 | No Auth owner declared. | `plugin.json` | fix in this workstream |
+| H-005 | P0 | The card fabricates data. It falls back to the literal model `nomic-embed-text`, always shows "Strict Local Engine", "Strictly On-Device", "On-Device GGUF" and "Ready", and defaults dimensions to 768. It reads `benchmark.latency_ms`/`ms`, which the CLI never emits (`ms_per_embedding`), so the benchmark result always renders a dash. | `ui/card.js:28,104-105,418,449-450,462,471` | fix in this workstream (legacy card stays registered) |
+| H-006 | P2 | The Architecture §3 `VectorCoverage` interface (`percentage`, `totalNodes`, `embeddedNodes`, `locality: on-device`) does not match the CLI. | `EMBEDDINGS_CARD_ARCHITECTURE.md` §3 vs `cli.mjs:265` | superseded by the Home architecture section |
+
+Credentials: the plugin reads none. Hosted fallback keys are resolved by the Auth owner, and the CLI reports them as `hosted_fallback: "unknown"` (`cli.mjs:160-174`). The Home must keep that provider state separate from credential metadata and must not display key names or values.
+
 ### Follow-up privacy finding (EMB-B1/B3)
 
 The [Ollama OpenAPI model summary](https://github.com/ollama/ollama/blob/main/docs/openapi.yaml) and [upstream API types](https://github.com/ollama/ollama/blob/main/api/types.go) document `remote_host` and `remote_model` on model inventory and details. Loopback service identity alone cannot establish local inference. The repaired CLI also follows HTTP redirects and a pull may fall back to a different endpoint after its configured target fails. Preserve read-only discovery and keep benchmark and model pulls confined to a verified local target. Report rejected endpoints without credential material.
+
+## EMB-RETIRE · Legacy card retirement
+
+The Home is a separate native module and the manifest uses the root design. The older design file is only a pointer to that root. The legacy card module is registered by the two card declarations and used by card-only tests. The five SSSS blocks reference the Home.

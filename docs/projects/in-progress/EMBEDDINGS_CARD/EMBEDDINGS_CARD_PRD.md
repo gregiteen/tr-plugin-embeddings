@@ -41,8 +41,24 @@ The developer or autonomous agent operator needs an interactive console for on-d
 - **Ergonomics & Motion:** Minimum 44px touch targets on interactive buttons and complete `prefers-reduced-motion` compliance.
 - **Copy Integrity:** Ensure zero sentences end with prepositions across all copy.
 
+## Native Home and SSSS UI chunks (2026-11-08, audit H-001–H-006)
+
+- **FR-H1 Native Home.** A non-card panel element is the manifest's `ui.home` (a string id). On open it reads `status --json` and `models --json` through `this.host.run` and renders the parsed result. With no host, or when a read fails, it shows an explicit unavailable state with the error and never substitutes values.
+- **FR-H2 Provider vs credentials.** Provider state (provider, endpoint, locality, selected model, width, attempts, reason) appears in its own section. Credential handling is shown separately: hosted fallback keys are held by the Auth owner, and this plugin neither reads nor displays them. The section shows the reported `hosted_fallback` value as-is.
+- **FR-H3 Coverage.** Usable vectors as a percentage and as `embedded / vault_nodes`. Stale, wrong-width, missing and orphaned counts plus parse errors are shown with the index state and reason. A non-`ok` state is shown by name, never as 0%.
+- **FR-H4 Models.** Every model on the endpoint, with width, embedding capability, vault compatibility, upstream flag and the selected marker.
+- **FR-H5 Operator actions.** Only the operator triggers these: refresh, benchmark (sample count 1–20) and pull (an explicitly typed model name). Each shows its real JSON result or failure reason. Nothing runs a mutation on load.
+- **FR-H6 Portable blocks.** One `ui/chunks/<operation>.md` per declared operation, in the exact `ui-chunk:chunk` format. The `data` paths are verified CLI output paths (at most 24). The raw HTML body is scriptless and formless, contains no fake bindings, and names `home` as its panel.
+- **FR-H7 Design and package.** A root `DESIGN.md` with YAML frontmatter tokens is the manifest's `ui.design_tokens`. CSS is bound to those token names, and recipes are marked with `data-design-component`. The package ships `DESIGN.md` and `ui/`.
+- **FR-H8 Auth declaration.** `auth: {"plugin":"auth","methods":["passkey","google-oauth2"],"session_verification":true}`.
+- **FR-H9 Legacy card.** The card stays registered. It stops fabricating values (H-005): model, locality and width come from `status`, and the benchmark from `ms_per_embedding`.
+
 ## Runtime acceptance before card sign-off
 
 - **EMB-B1:** Report the selected provider and verified locality from the same authority core uses. A configured remote endpoint, unusable auth or an unknown fallback must remain distinguishable.
 - **EMB-B2:** Coverage reconciles the active vault and only compatible, current vectors. Test stale, dimension-mismatched, missing and unreadable index cases. Rebuild through the owning Total Recall command and preserve the existing database.
 - **EMB-B3:** Pulls target an explicitly selected local or approved endpoint and fail with a useful exit. Benchmark reports real valid-vector results for a bounded input and sample count, and identifies the measured backend.
+
+## EMB-RETIRE · Legacy card retirement
+
+Ship the existing authenticated Embeddings Home, root design, and five operation blocks as the package interface.

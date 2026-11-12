@@ -72,6 +72,20 @@ All styling binds directly to standard theme properties:
 - Danger Tone: `var(--tone-danger, #ef4444)`
 All interactive elements maintain 44px minimum touch targets and respond to `prefers-reduced-motion` media queries.
 
+## Native Home and portable blocks (2026-11-08)
+
+Supersedes §3's `VectorCoverage` interface (audit H-006). The real shapes are listed in the audit's "Verified operation output paths".
+
+| Piece | Path | Contract |
+| --- | --- | --- |
+| Home panel | `ui/home.js`, element `tr-embeddings-home`, `ui.elements[].id = "home"`, `kind: "panel"` | `ui.home: "home"`. Reads `status`/`models` with `['--json']` on connect. Refresh, benchmark (`--count n`) and pull (`<model>`) run only on a click. Results are parsed from an object or a JSON string. A throw or unparseable result becomes an explicit unavailable or failed state carrying the message. |
+| Legacy card | `ui/card.js`, `tr-embeddings-card` | Unchanged registration. It reads `status` (locality, model, width, coverage) and the benchmark's `ms_per_embedding`. It renders a dash for anything not reported. |
+| Blocks | `ui/chunks/{status,models,coverage,benchmark,pull}.md` | Frontmatter: `type: ui-chunk:chunk`, `plugin: embeddings`, `id` = stem, `title`, `description`, `timestamp: '2026-11-08T08:12:00Z'`, `intents[]`, `surfaces: [page]`, `operations: [<manifest name>]`, `data: ['<op>:/<json pointer>']` (≤24), `panel: home`. The body is raw HTML: explanatory and structural only, with no script, form, input or binding attributes. |
+| Tokens | `DESIGN.md` (root) | YAML frontmatter in google/design.md shape: `colors`, `typography`, `rounded`, `spacing`, `components`. CSS reads `var(--<group>-<name>, <literal>)`, for example `--colors-primary`. The literal is the token value, so a host that injects no variables still renders on-brand. Recipes are marked `data-design-component="<components key>"`. |
+| Auth | `plugin.json` `auth` | `{"plugin":"auth","methods":["passkey","google-oauth2"],"session_verification":true}`. The plugin holds no credentials. |
+
+Assumption to verify (no web or CLI access this session): the host injects token variables as `--<group>-<name>`. If its naming differs, only the variable names change; the literal fallbacks already render correctly.
+
 ## CLI and index boundary
 
 The provider adapter reports endpoint identity, locality, authenticated availability, capabilities and measured vector dimensions. The Total Recall index owner reports compatible nodes and stale or unreadable rows for the selected brain. The plugin combines those responses for CLI and card, while the vault remains the source of record. The pull operation owns its resource scope and timeout. Keep benchmark inputs separate from vault data.
@@ -85,3 +99,7 @@ Core's `ollama-embeddings.mjs` and `vault.mjs` import `logger.mjs`, which import
 - **Locality**: a loopback endpoint is `local`. Any other host is `remote`, meaning text leaves this host. With no viable model, core falls through to hosted providers whose keys come from the auth owner (`config.mjs:131-143`). The plugin reports that as `hosted_fallback: "unknown"` and never infers it from ambient variable names. `TR_EMBEDDINGS_DISABLED=1` is `disabled`.
 - **Coverage** (`vault.mjs` `loadNodes`, `embeddings.mjs` `nodeToEmbedText`/`buildEmbeddingsIndex`): the denominator is `type: memory|plugin_record` nodes, parsed with the same SSSS frontmatter parser and skipping dot directories and `proposals/`. A row is compatible only when its slug is active, its vector is 768 finite numbers, and its `content_sha256` equals sha256 of the core embed text. Every other row is counted as stale, mismatched or orphaned, and active nodes without a row are missing. The database is opened read-only through `node:sqlite`.
 - **Benchmark/pull**: the documented `/api/embed` and `/api/pull` run against the resolved endpoint and are reported by name. Pull requires an explicit model and declares `timeout_ms` so the host runner (30 s default) does not kill it. The benchmark validates each vector's width. Core's own build still posts to the legacy `/api/embeddings`, a core gap recorded in the tracker.
+
+## EMB-RETIRE · Legacy card retirement
+
+The existing native Home owns the UI and loads the root design. Auth verifies the dashboard session. Remove both legacy card registrations and their unused files.
