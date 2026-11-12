@@ -5,7 +5,7 @@ description: Documentation of the architecture, development, and tracking for th
 tags: [vector, embeddings, monitoring, web-component]
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-04T21:00:46.217Z
+    at: 2026-11-10T02:31:45.228Z
 sources:
   - id: openwiki-source-18253ad4a8236cc6651d86dd
     resource: repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md

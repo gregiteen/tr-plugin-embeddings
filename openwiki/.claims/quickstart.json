@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:45018e2c31a7a39c333cf3478efa682c31eeb33bcbe03c07afd801c570f62af1",
+  "claims": [
+    {
+      "id": "claim_348a85efcd9d4eda804629199fff573d",
+      "statement": "OpenWiki is a knowledge graph and documentation system integrated with Total Recall, accessible via `openwiki/` directory and CLI commands.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:9615cf699317ddef9480ffb1dcd4940a728e018b0e08dbe9985965ea2fe912ab"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f0c217569f4472e9254633c30341e25",
+      "statement": "The OpenWiki system manages documentation with verifiable claims backed by source code evidence.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:9615cf699317ddef9480ffb1dcd4940a728e018b0e08dbe9985965ea2fe912ab"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b207d7849aa43b3b5ff20f9131c7620",
+      "statement": "Users can access OpenWiki documentation through `total-recall openwiki` CLI commands for searching and reading pages.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:9615cf699317ddef9480ffb1dcd4940a728e018b0e08dbe9985965ea2fe912ab"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-10T02:31:45.228Z"
+  }
+}

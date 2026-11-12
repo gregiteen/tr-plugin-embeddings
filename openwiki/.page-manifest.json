@@ -2,11 +2,18 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/projects/embeddings_card.md": {
-      "pageVersion": "sha256:21e228e94410c7cca548d9143c41cbcd27b5c419fa57a5c2e99d8b350befccfc",
+      "pageVersion": "sha256:699765f3353ca7acc6bbffd9d76a1b231563f8154622503b6ef839a59f1110c9",
       "completedBy": "openwiki/0.7.3",
-      "completedRunId": "e761f8b7-a909-40ce-a72f-aa9ee244ff34",
-      "gitHead": "8557680d483e9b5bfa1160232d74d4654a432b79",
-      "sourceFingerprint": "sha256:b82a1f7acf0c8d7cb9546c10f7d737a00578dabebd0477a80bcd1fd663b604df"
+      "completedRunId": "8c78efac-4dc4-478d-ad42-38a793faf323",
+      "gitHead": "dab749a816614084d45cc90169b30c2d5688d82d",
+      "sourceFingerprint": "sha256:e02dfd5377d31bcffcfe733de845796bff25b6c546d0653c042b7be28ae2e455"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:45018e2c31a7a39c333cf3478efa682c31eeb33bcbe03c07afd801c570f62af1",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "8c78efac-4dc4-478d-ad42-38a793faf323",
+      "gitHead": "dab749a816614084d45cc90169b30c2d5688d82d",
+      "sourceFingerprint": "sha256:e02dfd5377d31bcffcfe733de845796bff25b6c546d0653c042b7be28ae2e455"
     }
   }
 }

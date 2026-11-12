@@ -3,6 +3,13 @@ type: guide
 title: OpenWiki Quickstart
 description: A step-by-step guide to understanding and using OpenWiki, the knowledge graph and documentation system integrated with Total Recall.
 tags: [openwiki, documentation, total recall]
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-10T02:31:45.228Z
+sources:
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.7.3", at: "2026-11-10T02:31:45.228Z" }
 ---
 
 # OpenWiki Quickstart
@@ -47,8 +54,11 @@ Welcome to OpenWiki! This guide will help you get started with using OpenWiki fo
 
 ## Next Steps
 
+<!-- openwiki: broken internal link [../architecture/index.md] file "../architecture/index.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - Read the [Architecture Guide](../architecture/index.md) for system overview  
+<!-- openwiki: broken internal link [../style-guide.md] file "../style-guide.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - Review [Writing Style Guidelines](../style-guide.md) for documentation best practices
+<!-- openwiki: broken internal link [../advanced/index.md] file "../advanced/index.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - Explore [Advanced Features](../advanced/index.md) for customization options
 
 For more information, use `total-recall context "OpenWiki documentation task"` to get task-specific guidance.
