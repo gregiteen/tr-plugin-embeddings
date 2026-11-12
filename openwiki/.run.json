@@ -11,8 +11,8 @@
     "/openwiki/projects/embeddings_card.md",
     "/openwiki/quickstart.md"
   ],
-  "sourceFingerprint": "sha256:a431853b2bf61e82e772e3e06ed5def874033ec661fc23e0df021a4af38adf6d",
-  "targetGitHead": "9520046608105728d27899abe331ff3f8af2db6f",
+  "sourceFingerprint": "sha256:baf4a64e992222060eb1e6327efaf8d76651b462cff4b25dd53c2653fef39949",
+  "targetGitHead": "ba018fbd4ead644e48b0b4f21a2eeff6bd388d32",
   "actor": {
     "producerActor": "openwiki/0.7.3",
     "metadataModel": "deepseek/deepseek-chat"
@@ -50,94 +50,92 @@
   "plan": {
     "pages": [
       {
-        "id": "c0e2ddf2-286a-47eb-9e6c-b19fd845d94f",
+        "id": "f4f7422a-1a65-45d1-90b1-67e3dd03db31",
         "path": "/openwiki/architecture/agent-runtime.md",
         "title": "Agent Runtime",
-        "purpose": "Document the runtime environment and execution flow of agents, including initialization, execution, and termination.",
+        "purpose": "Describes the core runtime environment for agents, including execution flow, state management, and failure handling.",
         "seedPaths": [
           "cli.mjs",
-          "package.json",
-          "plugin.json"
+          "ui/home.js"
         ],
         "relatedPages": [
-          "/openwiki/concepts/agents.md",
-          "/openwiki/testing/agent-tests.md",
-          "/openwiki/workflows/agent-interaction.md"
+          "/openwiki/concepts/skill-system.md",
+          "/openwiki/quickstart.md"
         ],
-        "instructions": [],
-        "status": "complete",
-        "completedBy": "openwiki/0.7.3"
+        "instructions": [
+          "Document state management and error handling mechanisms.",
+          "Trace the execution flow from the CLI through the agent runtime."
+        ],
+        "status": "skipped"
       },
       {
-        "id": "65ec2b58-2eae-4bde-9b23-c6a86cd33dae",
-        "path": "/openwiki/concepts/agents.md",
-        "title": "Agents",
-        "purpose": "Explain the concept of agents in this system, their roles, and how they interact with other components.",
+        "id": "52cc73df-338c-4230-9111-a6f63e0a84b2",
+        "path": "/openwiki/concepts/skill-system.md",
+        "title": "Skill System",
+        "purpose": "Explains the skill system, including skill registration, execution, and lifecycle.",
         "seedPaths": [
-          "AGENTS.md",
-          "INSTRUCTIONS.md",
-          "cli.mjs"
+          "skills/",
+          "test/provider-coverage.test.mjs"
         ],
         "relatedPages": [
           "/openwiki/architecture/agent-runtime.md",
-          "/openwiki/testing/agent-tests.md",
-          "/openwiki/workflows/agent-interaction.md"
+          "/openwiki/quickstart.md"
         ],
+        "instructions": [
+          "Document how skills are registered and executed within the runtime.",
+          "Include any lifecycle or constraints relevant to skill execution."
+        ],
+        "status": "skipped"
+      },
+      {
+        "id": "60dbe9a6-6d3b-4600-9796-dd7d3e5b7807",
+        "path": "/openwiki/projects/embeddings-card.md",
+        "title": "Embeddings Card Project",
+        "purpose": "Details the Embeddings Card project, including its architecture, development plan, and status.",
+        "seedPaths": [
+          "docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
+          "docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_DEVELOPMENT_PLAN.md"
+        ],
+        "relatedPages": [
+          "/openwiki/quickstart.md"
+        ],
+        "instructions": [
+          "Include links to architecture and development plan documents.",
+          "Summarize the project's goals and current status."
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "83ff816a-7123-4ee0-9218-9aa70379f0ef",
+        "path": "/openwiki/projects/embeddings_card.md",
+        "title": "Embeddings Card",
+        "purpose": "Reconcile stale or unresolved Claims and update this page from current repository evidence while preserving unaffected accurate content.",
+        "seedPaths": [
+          "docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
+          "docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md",
+          "docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md"
+        ],
+        "relatedPages": [],
         "instructions": [],
         "status": "pending"
       },
       {
-        "id": "b6bc9afe-a4a2-4d3c-a978-aa8e0cd274a0",
-        "path": "/openwiki/testing/agent-tests.md",
-        "title": "Agent Tests",
-        "purpose": "Document the testing framework and practices for agents, including unit and integration tests.",
-        "seedPaths": [
-          "cli.mjs",
-          "package.json",
-          "test/"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/agent-runtime.md",
-          "/openwiki/concepts/agents.md",
-          "/openwiki/workflows/agent-interaction.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "46889eec-c221-414b-95c7-799d1d0cd68a",
-        "path": "/openwiki/workflows/agent-interaction.md",
-        "title": "Agent Interaction",
-        "purpose": "Describe the workflows and protocols for agent interaction, including message passing and coordination.",
-        "seedPaths": [
-          "AGENTS.md",
-          "INSTRUCTIONS.md",
-          "cli.mjs"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/agent-runtime.md",
-          "/openwiki/concepts/agents.md",
-          "/openwiki/testing/agent-tests.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "8051b4e2-ad25-4133-bf40-26cc63439523",
+        "id": "cae5c545-9c58-440c-a4b0-9accbe554dcf",
         "path": "/openwiki/quickstart.md",
         "title": "Quickstart",
-        "purpose": "Guide to navigating the OpenWiki for this repository, providing an overview of the system and routing to key documentation.",
+        "purpose": "Provides a high-level overview of the system and guides users through the wiki hierarchy.",
         "seedPaths": [
-          "AGENTS.md",
-          "INSTRUCTIONS.md",
-          "README.md"
+          "DESIGN.md",
+          "openwiki/quickstart.md"
         ],
         "relatedPages": [
           "/openwiki/architecture/agent-runtime.md",
-          "/openwiki/concepts/agents.md",
-          "/openwiki/workflows/agent-interaction.md"
+          "/openwiki/concepts/skill-system.md"
         ],
-        "instructions": [],
+        "instructions": [
+          "The quickstart should link to the major systems and concepts.",
+          "Use the design file to understand the system's architecture and purpose."
+        ],
         "status": "pending"
       }
     ],
