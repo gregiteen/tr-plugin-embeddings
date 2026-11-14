@@ -2,7 +2,7 @@
   "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
   "id": "embeddings",
   "name": "Embeddings",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local embedding model management: provider/model status, benchmark, index build and coverage",
   "license": "MIT",
   "branding": {
@@ -16,7 +16,10 @@
     "ai"
   ],
   "gate": {
-    "tasks": ["Check embedding models and index coverage", "Pull or benchmark a local embedding model"],
+    "tasks": [
+      "Check embedding models and index coverage",
+      "Pull or benchmark a local embedding model"
+    ],
     "owned_commands": []
   },
   "cli": {
@@ -73,11 +76,28 @@
   },
   "auth": {
     "plugin": "auth",
-    "methods": ["passkey", "google-oauth2"],
+    "methods": [
+      "passkey",
+      "google-oauth2"
+    ],
     "session_verification": true
   },
   "status": {
     "command": "status",
     "refresh_seconds": 60
-  }
+  },
+  "reuse": {
+    "commands": [
+      "total-recall auth secret",
+      "total-recall ssss status"
+    ],
+    "owned": "Local embedding provider/model status, Ollama model pulls, latency benchmarks, and vault vector coverage."
+  },
+  "skills": [
+    {
+      "id": "embeddings",
+      "path": "./skills/embeddings/SKILL.md",
+      "description": "Local embedding model management: provider/model status, benchmark, index build and coverage"
+    }
+  ]
 }

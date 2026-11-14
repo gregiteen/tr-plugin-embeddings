@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:699765f3353ca7acc6bbffd9d76a1b231563f8154622503b6ef839a59f1110c9",
+  "pageVersion": "sha256:42464fb756722acc42417862c2642670a4e53282e6bdb3899e6590b5e053311d",
   "claims": [
     {
       "id": "claim_ca09be6bf3654b84a1835097f6af529e",
@@ -8,21 +8,21 @@
       "evidence": [
         {
           "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
-          "version": "repo-file-v1:sha256:5942218000207faf223779f21217c0fc3907c99b1441b3bfe53dfb9208991dd7"
+          "version": "repo-file-v1:sha256:9aef233277e21a53c3e4861e113288a8604dcac637637e52a2b3b36c94530e74"
         }
       ]
     },
     {
       "id": "claim_8093b299200443b7bfc17749c1de0671",
-      "statement": "The card displays semantic coverage data through a custom SVG gauge and replaces legacy terminal output elements with structured displays for model status and benchmarks.",
+      "statement": "The card displays semantic coverage data through a custom SVG gauge and structured displays for model status and benchmarks, replacing legacy terminal output elements.",
       "evidence": [
         {
           "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
-          "version": "repo-file-v1:sha256:5942218000207faf223779f21217c0fc3907c99b1441b3bfe53dfb9208991dd7"
+          "version": "repo-file-v1:sha256:9aef233277e21a53c3e4861e113288a8604dcac637637e52a2b3b36c94530e74"
         },
         {
           "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md",
-          "version": "repo-file-v1:sha256:b258d177700ca63152c8b024c7911ac8dca83b4b741f31a6104a6f4cf85a0eff"
+          "version": "repo-file-v1:sha256:89a6114ff835521806cdbec7fab5b25213fb6522edd42f800568474a502e5a18"
         }
       ]
     },
@@ -32,23 +32,23 @@
       "evidence": [
         {
           "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md",
-          "version": "repo-file-v1:sha256:d3b3b6c02cb51642f0400eb3b962597a141a01d91576a896f681fd904c2948df"
+          "version": "repo-file-v1:sha256:5a85e1f3279fa591468b2995eb298e5c33cff0aca3b46f87c11b46c6eb6d3e23"
         }
       ]
     },
     {
       "id": "claim_9cd577e337134059b7311477a3684be3",
-      "statement": "The plugin maintains strict local-only vector processing by mirroring (but not importing) core selection rules and validating benchmark results.",
+      "statement": "The plugin maintains strict local-only vector processing by mirroring core selection rules and validating benchmark results without importing core runtime dependencies.",
       "evidence": [
         {
           "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
-          "version": "repo-file-v1:sha256:5942218000207faf223779f21217c0fc3907c99b1441b3bfe53dfb9208991dd7"
+          "version": "repo-file-v1:sha256:9aef233277e21a53c3e4861e113288a8604dcac637637e52a2b3b36c94530e74"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-10T02:31:45.228Z"
+    "at": "2026-11-12T20:58:57.103Z"
   }
 }

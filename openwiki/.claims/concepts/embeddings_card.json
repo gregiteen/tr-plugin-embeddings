@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:04c074ece2cf7dfbb25bd24ba76b5e6ab95a07c989ca6760c2f397a536d6d684",
+  "claims": [
+    {
+      "id": "claim_7ff20969a7184f298cd4f2307eba2930",
+      "statement": "The Embeddings Card provides a console for monitoring and managing on-device vector embeddings in the Total Recall memory vault, displaying coverage, model status, and performance metrics.",
+      "evidence": [
+        {
+          "resource": "repo://DESIGN.md",
+          "version": "repo-file-v1:sha256:e302093e5cfd3e706a07418a73d4d47e2a553faada7a8f138baf47cea770e3a6"
+        },
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md",
+          "version": "repo-file-v1:sha256:89a6114ff835521806cdbec7fab5b25213fb6522edd42f800568474a502e5a18"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9b13a7e83a44f568ea913a897e896b9",
+      "statement": "The Embeddings Card includes a Visual Semantic Coverage Gauge, Model Roster & Status, Benchmark Latency Monitoring, and a Structured Vector Inspector.",
+      "evidence": [
+        {
+          "resource": "repo://DESIGN.md",
+          "version": "repo-file-v1:sha256:e302093e5cfd3e706a07418a73d4d47e2a553faada7a8f138baf47cea770e3a6"
+        },
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md",
+          "version": "repo-file-v1:sha256:89a6114ff835521806cdbec7fab5b25213fb6522edd42f800568474a502e5a18"
+        }
+      ]
+    },
+    {
+      "id": "claim_50e417f8a26143f49891ede2195cfde7",
+      "statement": "The Embeddings Card queries local models using `host.run('models', ['--json'])` and benchmarks via `host.run('benchmark', ['--json'])` for accurate real-time data.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md",
+          "version": "repo-file-v1:sha256:89a6114ff835521806cdbec7fab5b25213fb6522edd42f800568474a502e5a18"
+        }
+      ]
+    },
+    {
+      "id": "claim_98ead3c4f45f47d08f60f88efcf484f3",
+      "statement": "The Embeddings Card enforces data locality constraints, displaying an 'on-device' badge only when vectors are confirmed local.",
+      "evidence": [
+        {
+          "resource": "repo://DESIGN.md",
+          "version": "repo-file-v1:sha256:e302093e5cfd3e706a07418a73d4d47e2a553faada7a8f138baf47cea770e3a6"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-12T20:58:57.103Z"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c5e1da3595a1ad865ad742da15eac6a8c03ff4ab49f54ced9ab2f1195d29f0d5",
+  "claims": [
+    {
+      "id": "claim_21327cbddd9f455ba79209c0025b0fcb",
+      "statement": "The Embeddings Card system communicates with the host system via `host.run()` to fetch structured vector coverage, local model inventory, and benchmark data.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md#L20-L48",
+          "version": "repo-lines-v1:sha256:c37573a47346282ca41f0897e88584fabf53af676ad0c823d5b95addfa661620:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YmQxZTNiZjUzZDYzYWZiMjBjY2EwMmMwMTcyNGQ1NTA2MTA2YzU0OWM2MjQ5MWQxYTRkNDViZGY0MDhlOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYjRiZWY4ZWJmZTBjMTMyNmIyNzdmNDJkMTNjZTQ1MjE5OGU1ZjhhNmUyYzgzYjliMjQzZWEyMzBlNzg4YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NzlhMTk3Mzg2NzgyYjQzZGIwOWNmMDc1NGE2ZmZkMzRkNDE0ZmQ0YzFlMWNmZjk5YTAxNTIzYmIwYzNmOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwZjUwOTIzYzFhMDA2MmUyYWFlZjA4YWJhZmIyYjZlYjQzZWM1Mjk1NWFhMTA1MGRlNDgyNjRjMTE1YTMzMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0953ed3daed4932b2bfba329ea84595",
+      "statement": "The system supports CLI subcommands for monitoring coverage, listing models, pulling models, and running benchmarks.",
+      "evidence": [
+        {
+          "resource": "repo://plugin.json#L20-L60",
+          "version": "repo-lines-v1:sha256:810e4c668358dea11abc6d9434cfd1a8131309203991166faa510b235c5bd87e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYTAyZWZlZDU1ZTU3MDE0YTE4YzM5ODg3NzY3ZjEyYTJkYTU5OGExOTA0Yzg5YzEwYWQ3NDJlZDVjOTExYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwOTljNGU4ZDVhYzNmZTJlYjc0NmM4ZTBhNDg3NDc4ZjJhNjVkMzVjYWE3NTcyMDJmOTk1N2NkMGY3MTkzNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyMGM2OTczM2M0ZDE3OWU5ZDg5OTI3MzUxMzU2NTFkMzI1MTRhZGY2ZWJmZWQzOGM2OTk3ODE0ZjZiYTNkZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f933fd3ae344a1a9f7b283b162f83b8",
+      "statement": "The Embeddings Card renders fail-closed dashes (`—`) for failed operations without fabricating mock data.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md#L50-L60",
+          "version": "repo-lines-v1:sha256:0d30c7f76d12815ed2b39251c3b00061d8f11e5a0ae15bac0de8d9c6d1869ed2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYmFiMGYyNDM5MWFlYjI1ZjYzZDAwNjg1NjU3ZmYwNDQ1N2UyNDRjM2QzZmE4NzZjZGM4NTc2MTc5ZGZjOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4NmM5OTQzYWRmZTcyNGNhYzE1OGFhYWMzY2NkZjk1NDkzMjZhYjAyZDcwMGFkYWI3NzlmN2VhMTViMTdhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2ZTVlYzFiY2ZmZmEwNjI4MmQyNTI2Nzk4YWM2NTJlYjQ1MTdmNGNlMDI5OWU2MDk1ZWQ2NTc5Y2U4MzA0NjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-12T20:58:57.103Z"
+  }
+}

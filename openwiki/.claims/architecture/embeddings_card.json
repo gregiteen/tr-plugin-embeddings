@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:301ac3131f76e8ab2b36bc5b5454ea51b40f2ac905b75760592b86eb21b6b324",
+  "claims": [
+    {
+      "id": "claim_c7b6b93197db41f3bdf7cecdfa358a91",
+      "statement": "The Embeddings Card (`<tr-embeddings-card>`) is a Web Component that operates within an isolated iframe sandbox managed by Total Recall, providing real-time insights into local embedding models, vector coverage, and benchmark performance.",
+      "evidence": [
+        {
+          "resource": "repo://DESIGN.md#L1-L110",
+          "version": "repo-lines-v1:sha256:e302093e5cfd3e706a07418a73d4d47e2a553faada7a8f138baf47cea770e3a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlZDE5N2RkMDk1ODgxMWEyOTYxYzFmMmJhZDE5MDEwNDM5YjE4YjBjYTY3NjllZGEyNGE5OWVmZDA2NWZkMjJjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0fec27584e8492c9a50c14f4df0ca12",
+      "statement": "The Embeddings Card includes key components such as the Brand Header, Coverage Arc Gauge, Model Weight Deck, and Latency & Benchmark Meter.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md#L1-L105",
+          "version": "repo-lines-v1:sha256:9aef233277e21a53c3e4861e113288a8604dcac637637e52a2b3b36c94530e74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMjE5ZjM3ZjRkODJkZTNkODhjMmI2MTg4NjZlMTBmNGViYTQwZTBjMmVhYmIxMDRhOWNjOWUyNDRjNjc5MzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmYjY0MjU5NjQxZWQyZTdlY2ZiNTVmNGQxMmRiMzI4MDRhZmZkMjE0ZWJmMGQ0YmNiNzM0NDE4NDVjNWIzNmEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3789959eff084016acafb039fd82d3a4",
+      "statement": "The card queries coverage via `const coverage = await this.host.run('coverage', ['--json']);` and parses the incoming JSON structure based on the `VectorCoverage` interface.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md#L54-L62",
+          "version": "repo-lines-v1:sha256:c9fa85c48dc15c583e7852391bd288c902c9b5fed75ec7808f9793c5ee5eb943:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY0ZGVlNTRkMWRiMTIyNTc4MWU0NWUwYmUyOWI3OWVhNWFhYzEyNDE5ZTUwYjI4OThjOWZiMTQ3NjEyZGIzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTRiMjI4ZTIzNzNiMTY1ZjRhYmYxMzJlYTZjNzE5ZWU3MDdlMDk4YzcwNzVjZTgwODFhMjM5ZDg1NGI2OTM1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU5YjNmNzAxOTdlMTBjZjMyMmJmODU4MmY2NDRjZWE2ZGE1ODYzZjUzNWRiOWZiNmVmNzVlYTZhNTJjNDk3MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_61f5539d72c04acebd133b67141b61ff",
+      "statement": "All styling in the Embeddings Card binds directly to standard theme properties, with interactive elements maintaining 44px minimum touch targets and responding to `prefers-reduced-motion` media queries.",
+      "evidence": [
+        {
+          "resource": "repo://DESIGN.md#L1-L110",
+          "version": "repo-lines-v1:sha256:e302093e5cfd3e706a07418a73d4d47e2a553faada7a8f138baf47cea770e3a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlZDE5N2RkMDk1ODgxMWEyOTYxYzFmMmJhZDE5MDEwNDM5YjE4YjBjYTY3NjllZGEyNGE5OWVmZDA2NWZkMjJjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3b2ae7917d5472dbcb75c8380511cbe",
+      "statement": "The plugin combines responses from the provider adapter and the Total Recall index owner for CLI and card, while the vault remains the source of record.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md#L84-L105",
+          "version": "repo-lines-v1:sha256:6a33100c92f63578606ea51ef6db8a613d75970d0a46279a4f405f2761fbee97:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZmQzOWU5YzliMGQ4NzU1OTVhMmZiNzI4NWZkZWFlMGUzMzg2Y2JjOTUxOTBjODhiMTc4OTBiNWNhNzNhZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNjQyNTk2NDFlZDJlN2VjZmI1NWY0ZDEyZGIzMjgwNGFmZmQyMTRlYmYwZDRiY2I3MzQ0MTg0NWM1YjM2YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNWQ5NDgwZGRiZTQ4MWZhMjA4YzdjNzg0YTlkZjRmZjlhNWFkYzQxNWE1MGE3ZTA4ZDcxOTdiZGExMzg4NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-12T20:58:57.103Z"
+  }
+}

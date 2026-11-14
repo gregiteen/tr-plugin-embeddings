@@ -1,26 +1,40 @@
 {
   "schemaVersion": 1,
   "pages": {
-    "/openwiki/architecture/agent-runtime.md": {
-      "pageVersion": "sha256:610f903b075ba318c9de330d1b83c2bd45eb3b43121997915bb180b0ecb07652",
+    "/openwiki/architecture/embeddings_card.md": {
+      "gitHead": "2ce25e02d5ffa97fa1227d21b07317b8464edb8d",
+      "sourceFingerprint": "sha256:941f55e91fc6fb870ebdb97554aec86d78bf8b2f5f0254b58f41808f018b4b79",
+      "pageVersion": "sha256:301ac3131f76e8ab2b36bc5b5454ea51b40f2ac905b75760592b86eb21b6b324",
       "completedBy": "openwiki/0.7.3",
-      "completedRunId": "9cea35a7-9435-4c0a-bea6-52b6087a0185",
-      "gitHead": "9520046608105728d27899abe331ff3f8af2db6f",
-      "sourceFingerprint": "sha256:a431853b2bf61e82e772e3e06ed5def874033ec661fc23e0df021a4af38adf6d"
+      "completedRunId": "9cea35a7-9435-4c0a-bea6-52b6087a0185"
+    },
+    "/openwiki/concepts/embeddings_card.md": {
+      "gitHead": "2ce25e02d5ffa97fa1227d21b07317b8464edb8d",
+      "sourceFingerprint": "sha256:941f55e91fc6fb870ebdb97554aec86d78bf8b2f5f0254b58f41808f018b4b79",
+      "pageVersion": "sha256:04c074ece2cf7dfbb25bd24ba76b5e6ab95a07c989ca6760c2f397a536d6d684",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "9cea35a7-9435-4c0a-bea6-52b6087a0185"
     },
     "/openwiki/projects/embeddings_card.md": {
-      "gitHead": "dab749a816614084d45cc90169b30c2d5688d82d",
-      "sourceFingerprint": "sha256:e02dfd5377d31bcffcfe733de845796bff25b6c546d0653c042b7be28ae2e455",
-      "pageVersion": "sha256:699765f3353ca7acc6bbffd9d76a1b231563f8154622503b6ef839a59f1110c9",
+      "gitHead": "2ce25e02d5ffa97fa1227d21b07317b8464edb8d",
+      "sourceFingerprint": "sha256:941f55e91fc6fb870ebdb97554aec86d78bf8b2f5f0254b58f41808f018b4b79",
+      "pageVersion": "sha256:42464fb756722acc42417862c2642670a4e53282e6bdb3899e6590b5e053311d",
       "completedBy": "openwiki/0.7.3",
-      "completedRunId": "8c78efac-4dc4-478d-ad42-38a793faf323"
+      "completedRunId": "9cea35a7-9435-4c0a-bea6-52b6087a0185"
     },
     "/openwiki/quickstart.md": {
-      "gitHead": "dab749a816614084d45cc90169b30c2d5688d82d",
-      "sourceFingerprint": "sha256:e02dfd5377d31bcffcfe733de845796bff25b6c546d0653c042b7be28ae2e455",
-      "pageVersion": "sha256:45018e2c31a7a39c333cf3478efa682c31eeb33bcbe03c07afd801c570f62af1",
+      "pageVersion": "sha256:df8fe0c6440a68eb3e0f9bb017d7cd3ff96fdaecdafd30cbf21f891a0ed6c0cf",
       "completedBy": "openwiki/0.7.3",
-      "completedRunId": "8c78efac-4dc4-478d-ad42-38a793faf323"
+      "completedRunId": "40b6472c-bda2-4371-af26-56e78f85dbb1",
+      "gitHead": "2ce25e02d5ffa97fa1227d21b07317b8464edb8d",
+      "sourceFingerprint": "sha256:e80db25406ba45180a92b359e0171f4de5c4d76d64ec36a16d47535e5ecd5da6"
+    },
+    "/openwiki/workflows/embeddings_card_operations.md": {
+      "gitHead": "2ce25e02d5ffa97fa1227d21b07317b8464edb8d",
+      "sourceFingerprint": "sha256:941f55e91fc6fb870ebdb97554aec86d78bf8b2f5f0254b58f41808f018b4b79",
+      "pageVersion": "sha256:c5e1da3595a1ad865ad742da15eac6a8c03ff4ab49f54ced9ab2f1195d29f0d5",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "9cea35a7-9435-4c0a-bea6-52b6087a0185"
     }
   }
 }

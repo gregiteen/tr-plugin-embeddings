@@ -8,5 +8,8 @@ okf_version: "0.2"
 
 # Directories
 
+- [architecture](architecture/)
+- [concepts](concepts/)
 - [projects](projects/)
 - [skills](skills/)
+- [workflows](workflows/)
