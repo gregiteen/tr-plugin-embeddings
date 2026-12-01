@@ -13,7 +13,7 @@ sources:
 generated: { by: "openwiki/0.7.3", at: "2026-11-04T21:00:46.217Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-12T20:58:57.103Z
+    at: 2026-11-15T12:21:37.679Z
 ---
 
 # Embeddings Card Project

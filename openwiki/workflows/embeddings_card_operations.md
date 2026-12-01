@@ -3,15 +3,15 @@ type: workflow
 title: Embeddings Card Operations
 description: Workflows for monitoring and managing the Embeddings Card system, including benchmarks, model pulls, and coverage checks.
 tags: [embeddings, operations, monitoring]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T20:58:57.103Z
 sources:
   - id: openwiki-source-18253ad4a8236cc6651d86dd
     resource: repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md
   - id: openwiki-source-4fac6d67bc4ae44403aedb90
     resource: repo://plugin.json
 generated: { by: "openwiki/0.7.3", at: "2026-11-12T20:58:57.103Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-15T12:21:37.679Z
 ---
 
 # Embeddings Card Operations

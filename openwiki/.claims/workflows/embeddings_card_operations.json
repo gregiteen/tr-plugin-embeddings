@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c5e1da3595a1ad865ad742da15eac6a8c03ff4ab49f54ced9ab2f1195d29f0d5",
+  "pageVersion": "sha256:e5ee35b675fca6410d17dcd56fbc71637b743f8cc4ae8b50957c6f18080c0146",
   "claims": [
     {
       "id": "claim_21327cbddd9f455ba79209c0025b0fcb",
@@ -17,7 +17,7 @@
       "statement": "The system supports CLI subcommands for monitoring coverage, listing models, pulling models, and running benchmarks.",
       "evidence": [
         {
-          "resource": "repo://plugin.json#L20-L60",
+          "resource": "repo://plugin.json#L23-L63",
           "version": "repo-lines-v1:sha256:810e4c668358dea11abc6d9434cfd1a8131309203991166faa510b235c5bd87e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYTAyZWZlZDU1ZTU3MDE0YTE4YzM5ODg3NzY3ZjEyYTJkYTU5OGExOTA0Yzg5YzEwYWQ3NDJlZDVjOTExYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwOTljNGU4ZDVhYzNmZTJlYjc0NmM4ZTBhNDg3NDc4ZjJhNjVkMzVjYWE3NTcyMDJmOTk1N2NkMGY3MTkzNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyMGM2OTczM2M0ZDE3OWU5ZDg5OTI3MzUxMzU2NTFkMzI1MTRhZGY2ZWJmZWQzOGM2OTk3ODE0ZjZiYTNkZDkifQ"
         }
       ]
@@ -35,6 +35,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-12T20:58:57.103Z"
+    "at": "2026-11-15T12:21:37.679Z"
   }
 }

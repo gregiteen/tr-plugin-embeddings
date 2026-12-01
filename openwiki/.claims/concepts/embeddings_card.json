@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:04c074ece2cf7dfbb25bd24ba76b5e6ab95a07c989ca6760c2f397a536d6d684",
+  "pageVersion": "sha256:c243dcc943551280cfcc34113938501d6f89fe0b2379e87ebc4111183f3af1cc",
   "claims": [
     {
       "id": "claim_7ff20969a7184f298cd4f2307eba2930",
@@ -49,10 +49,182 @@
           "version": "repo-file-v1:sha256:e302093e5cfd3e706a07418a73d4d47e2a553faada7a8f138baf47cea770e3a6"
         }
       ]
+    },
+    {
+      "id": "claim_4533916952614fe09bb1744df632c56a",
+      "statement": "VAULT_DIMS = 768 in cli.mjs is the width of core's vss0 storage table, so a model that does not declare the `embedding` capability with a family-scoped embedding length of 768 is incompatible and is never selected, benchmarked at a valid width, or pulled as a usable target; changing the width is a cross-repository change.",
+      "evidence": [
+        {
+          "resource": "repo://cli.mjs#L104-L118",
+          "version": "repo-lines-v1:sha256:b7f8bdd631e175866c1397ced7517bc7d204304068e89320957d3f5bd878605a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MzIwMTBiMmY3MDljZDMwZThjYmFhYjBjN2FmODg2NDAyZWViZTBmNGQzNjRlMjAxYzZkOWEyNDNjMWU0YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1Y2Y5ODg2YzAyNGY4MWFkNWY1ZTQwYmEwNzM3YmZhNGYwYTY2NGRkOTQzOGYzOTBlMmZiNDIzMDA3ZWRiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxYzJjZWYxMTQ0ZWYwMDMzMWZhMjhlM2UyYmYwNzAwNGU2YjNiNGQyOTdmMzAzNDgwMzE3NjUzNDIwNzNjYjAifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L158-L163",
+          "version": "repo-lines-v1:sha256:55446deb1eeebf02ff4bfee81ab89d172fd7ddc1b32cc9cdf79e04ef1c334f04:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAyNDI5YTI3OWY2NzZjN2I2MzQwYjMxMmFhMWYyYmExNzc2Y2UxN2FkYjEzMTMwNzM0N2E3YTY4OWEzMmFiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjEwMjI3MWZmMGI1NGNjNTlmMzFkMGE2Njg2MmI5Zjc1MTgzODdmYWRhYjI2ZjJhMjVmYmFkZjE0MDRkMTcxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQxODYxMDM0OWM2NDM1YTVlNGVkM2Y0MDE3MGQxYmRhMzY3MjkzY2U1YzhlOTJmOGE5NTBlYTA2MDYzNjdiMSJ9"
+        },
+        {
+          "resource": "repo://cli.mjs#L24-L27",
+          "version": "repo-lines-v1:sha256:5f40d7cf960d1257ff4ee3ba57734d713aaf41d476a180a147475f8a043b4ea1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY3MWY0ZTk3YTRjMDdiOTM4OTNmODYwZWQyMjJlZGQxNDZhMmI4ZGE4MzdlODA5ZTEyZjg5MmVhZDI5YjY3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU3YTk4MGE3OGU2NTI5YWVhOTgyZmEzYmY3ZWNlZjRiOTRhODRhNWNiMTllYTkxOGVkZGMwNTE0YmM5N2M3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4OGVhMjg2MDAzNWUyZTk5ZjJjMWZhMjU4ODYxYmFlYTVmMWQwNjZjNGIxNzljMTJiZDczYzVlMDYwZGM3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI0MDZhMzVhOGJlMGIzMTZjY2ZkMmEwZDEyNzc2NWFhYTdiN2NjODhkNDdjMWJkOTNmYzZiOGY2ODY5YzJjNyJ9"
+        },
+        {
+          "resource": "repo://cli.mjs#L424-L436",
+          "version": "repo-lines-v1:sha256:d5139e1dc983f8ebc4b3ca4237eef27f665c2f91486e944807d643455e51a746:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNjg3Y2I5MDYzNDg5Nzg5OWQwNjMyZGZlODhlMTA5NTNjZDE3OGI5MTQzZDY5NmEzM2MyNGQ4MTg5ZGIyZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0YThjYjRlMjQwMTIxOTI5ZDFhOWY0NjczNWQ4YmQ4NzcyODEwZGMyMmRiNDJkZjNmMDVhZWY2NGQ0ZDZmMTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4326e3b072c4218b2cdc011ecf2790d",
+      "statement": "coverage() classifies every vault_embeddings row against the active vault by slug and by SHA-256 of nodeToEmbedText(node), yielding usable (embedded), stale (hash mismatch), mismatched (unparseable or non-768 width), missing (vault node without a row) and orphaned (row for a slug absent from the vault) counts, with percent = round(embedded / vault_nodes * 100) or null for an empty vault.",
+      "evidence": [
+        {
+          "resource": "repo://cli.mjs#L206-L216",
+          "version": "repo-lines-v1:sha256:ad3e056002760a39d31cc84969fd460ec3d389cd4ba0cbb03bf6ac2fd50d4101:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ZGE1NjZhZjU5YjY1MTAzZGM5MThkOGVlMzRkYTMyZmNhN2VlMzNiYzQ3NjA2NDU3NTMxMGE3MTgzMmYzNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L245-L282",
+          "version": "repo-lines-v1:sha256:90f6d5074f7f1e8f5ca2ae7ed89bb08c7d9e3453cdc350afa48742a54dc38c7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNjc3ZmFlNGNjODllOGMzYTBlYjJkMGViNjBhM2FjMGVmM2MyODRiZmVhYTEzZDM3ZDE5NGMzZTI3ZTQ5MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNjI5OWMwNDBhMTY5OGYwMzAyMWY1ODRkYmVjZDI5N2JkOWIzZGJhMTMxYTY1NWFhZmQ0ZGRjZmQwNmNlMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyODljZTIzN2FjMDExNWM2ODIyNzE3ODgxMmQ4NjI3YmFhNWFiZWQ2ZGNiYjFjM2ZiYjJmYWE4ZDJiNTJmZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzMmYxZDlmNjBhYWViYTY5ZWI0YmE2MzM3Y2ZjNDljYTUzYzkwOGNkZDliYzI0MGRiZDA5MjNjNWRkNzNiNjEifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L294-L299",
+          "version": "repo-lines-v1:sha256:c4f55c3c1a759a8930f0d8129e52c2b36e85b11d01842b7e4d82b5586c38f6c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkZjg3YTQ3MzE2YzcwOGM1NTAyMDk4ZTlhZjZjNDQ1MzRlYjgwYmVhZGNmNjA2MzAyOGVmY2E4NTkzN2FiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODZiY2E5MzA3MjU5MzhiYmQ2OWRhYWIzMzFiOTBmOGYwOWU1YWQ5MWYzZDZlMDRjYjZkZWYzMDY4YzI2NzAzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVmOWYyMWNlNTQ1MTkxYTZiZjRiNGE1YjkyMGUzZDAxMmRlNDc2ZTI1YzU3NmZmYjJlYTBjMDZjY2I5OTk4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdmOGMzYmVkZWQwMjM4ZWNiOTkyYTRjNmEzMzMwNTc5NzY3ZjI1YWIzNzgwOGU0NTc0NTEzODhiYTk5YTBkMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd71595d61cd4b30a9d098b5ec190df3",
+      "statement": "Coverage carries an explicit state (ok, no-index, unreadable, unknown) reported by name with a reason; printCoverage renders `coverage: <state> — <reason>` and prints the usable percentage only when state is 'ok', so an unbuilt or unreadable index is never shown as 0% coverage.",
+      "evidence": [
+        {
+          "resource": "repo://DESIGN.md#L95-L97",
+          "version": "repo-lines-v1:sha256:0ae09338b0664674ca3b632eef8b424e081cc5b59b14550f5dc83529813f7672:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEyYTVjMGEwYmJhYTJmMjg5Y2Y3MWFiOTUyMWRlMWYxYjlkMzk4NTJhMGM5MzVmM2JiNGI3MmYzZjFiMDhmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ViNTFkMTc4YmQ5NDA2ODYyMGI3YjNkMjMxNmM5ZTk4ZmFkNjVmNjc3ZDVkMTQ5NjZjNWU0MGU3ODVhN2E3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU3NzZlZjRlOTlkODYzYWY1YjQ0OTE4NGMyMzFhNGViZTQ2NGMzN2YxZTg1NmJjOWUyNDU3ZjYyNzdkMTQyNSJ9"
+        },
+        {
+          "resource": "repo://cli.mjs#L231-L241",
+          "version": "repo-lines-v1:sha256:0a18a5f6744cb93bd6ea3b40870043282381c016478e5758585427eba013a5ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMmQwYjQzMGIxMDY4MDg4NmI2MWVmYjAxZjUwYjA4NmQyYjMxMzkzY2M1NWRiZDcwNTAxZTJmZjQzZDQwNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MjNhZGYwNTQ4NzYwZTMxZmMzZmZlZjJiZmQzZmYxYmZjYzdkMTJhODkyOTA1Mzk2N2Y1ZjkwYzYzZTNjZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2YzFhZWE4MzA4MDJhNWM2YjU1M2JiMGI3ZDlhOWFiZDhjZmY2MmYxNzY3ZjU2OThkMzRiN2UxNTYxZGIxODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyODljZTIzN2FjMDExNWM2ODIyNzE3ODgxMmQ4NjI3YmFhNWFiZWQ2ZGNiYjFjM2ZiYjJmYWE4ZDJiNTJmZDUifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L332-L340",
+          "version": "repo-lines-v1:sha256:36972e3c14870f8e80726027348adb10a4fa29c84e86764701407625b2a1155c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlkZGVmZjc3MTFlNTBmYTE4NWE3NDY5YjhjMDFjMDVlOTlkNjEwZWM0ZDliODI0MGU5YzQ4NDQ4ZGUwOTJmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlkOThiY2U3NjA4OTY5OTVkYzViOGZmZWEyZjZhYThhZGQ3ZGY1YjY2YTZiZTA3ZjM1ZmNiOTljNzczZmZiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQyMzdjNjQ5NjdiNzM5NDYyYzljN2ZlOGQ2NDEwY2ZlNjZlYzRkNjFkMTEzZWUwOTliN2MxNTRiN2E5NjBiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_452bb5c0e4604349ad50fe9a97bf0a3b",
+      "statement": "endpointLocality() classifies a URL host as local only for localhost, ::1 or 127.*, remote for any other parseable host, and unknown when the URL is unparseable; providerReport() additionally downgrades a loopback endpoint to remote when the selected model reports remote_host or remote_model, and returns disabled when TR_EMBEDDINGS_DISABLED=1.",
+      "evidence": [
+        {
+          "resource": "repo://cli.mjs#L182-L204",
+          "version": "repo-lines-v1:sha256:f52f76d09e4c805854fc6b620aaaeb13e18c9f0d0eb7b59cf7f269a2cc569497:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMTJmMmZhMGEwMzQ2YzBmZDAwNTYxMGI2OTYxNzM2OTI2MGNjNTRhNWNhZjZhMTA3N2ExYzVhM2FjNmY0ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MDdkYjJjOTNlNmYwNGIyMDY2Mjk0NjAyNjVlNTVmODk5ZjM2NmRhODI5NjhmYjE5YjUwOTZkODM4MTBhZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MTFkYjYxNThlYmY5ZjA2ZTBhNTU5MWQyM2JiN2RiMDVhODBjZjNhYmNmN2Q4OTc4YTA2YTExNzVkYmY5NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYmNlM2ZlYzMwY2U3MDhiM2VjMGI2ZjFjZjJkNmM0YWNlNTUwMzU5MTMxMTNiODRkMGRkNDIwNmU4MjZkZGEifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L64-L72",
+          "version": "repo-lines-v1:sha256:496d5eb622ff3909a9a01adf116566e0c2065fc6f94dc75d1f8f3ef4231df453:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBiOGM5MjZjMjcyZDhkYWVjODg3Mzk2ODFjYzhjMDFkZmVjM2NlYzAyOGJhZGE5YzkxMDg5YTIwYzkwOThkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2MzMGZiNTdjZmRiZGMzOWE1MTYzMjg2MTcxZTBiN2MyZGRiYjYwMWQ1NGRmN2E3ZjEyN2E3MDhhNDA0MzFmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk3Yjg1NDlmZjUzZTU4ZmJkZWNkMjg3OTViZTJhNjBjMTgwZmQxM2FiNGI2NDhiMmU0YjdmNTU1MTQ2YTYyNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_28069b4a5380421ab175525182c2e734",
+      "statement": "status exposes `local: true` only when locality equals 'local'; this is the plugin's privacy invariant, meaning vault text is guaranteed to stay on the host only in that case, while 'remote' sends text over the network and 'unknown' means the hosted fallback may send vault text off the host.",
+      "evidence": [
+        {
+          "resource": "repo://DESIGN.md#L99-L100",
+          "version": "repo-lines-v1:sha256:9748c7667121fe9e5517be8d10ef50cf253646d6123b272ace86bc3a439be1a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU5NWI3M2Y4NWVkNGRjNjNhODlmN2EyMGUyZDI5ZTM1ZTk5NGM3MWE5MTc2ZWNhYTJkOWVlZTcyZGNkOGMzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYzNDRhMDhhNTVmYmJiYzQ1NzhkNTczMjZiOGE1OGNmN2RkYThiNDQwZmNjNTVjNzczMGJjZGNjMjlmN2YyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmZiNWNiOGE5YTIxM2E2NGRlZWUyMGRkNTdhYzExZGU2MzYyMzkyYTljMjk1ZWJjMjYzYTZhMmFkNjBhODVjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDcwYWI5NDUzMDA3YTBkMWEzZDY2MmM3Mjk4Yjc3ZjNjOGM2NGNiNmY0ZDQxZDM4NWY5OWMxNmJjOTM3OWYyOSJ9"
+        },
+        {
+          "resource": "repo://cli.mjs#L311-L322",
+          "version": "repo-lines-v1:sha256:a9ed3da90290fa2e3cb3be634432a8949b32be4121c3b742e67a14b23e785be0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZjA0ZTI3NjRlZjBiMzFlNWE5MDU2MWMyOWNjYjkyNWM1MTIzMTM5MzUyZWJmZjczOGRkNTliYzliZTE3NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NjJkZmJiNTEwMDIyMDk3MGZkYTcxZTZkYWYxZDljYWUxZDA4MWQ5Y2RkZTdjY2Y0MTY5NTU5NzU1NjFlNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMDFlNjA1Y2Q4OWY4ZDFmOGYyZGU3ZTdiZDQ3YjBiZTNhMDQ2ODljZTk5NjljMDMyYmI5OTI1YmViMDA2MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMTI3N2NlM2I5NTMxOTk2NTM4N2YxZDhiZThkYjViMzY1M2Y4NzZhNzU5ZDQzNDA3ODUyMzE0NmMyNzBhYzYifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L391-L397",
+          "version": "repo-lines-v1:sha256:9fd4419a9bc6d1acdb95868853c9b232d4640302f62e104614718663e0fc3854:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcyMjM5NDkxNjRkMDVjNThmNjhjZTJhZDBiZDg0ZmQwODVmZmNhOTNiZGZlM2NkMGJlNmM4NGU5MTUyNTc2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmZmNlYjNhNjM2MDJmMWM0YzA0NmQxOTNiY2NlNDkwYWY1NGVjMzM5YTgyMTdjZWY5ZjBmZDUzNmQxZTQ3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY3MDIwZTExODY4YmU0NTQyNTdiZjBhZDVjZjBjYjBmMTVhYWNmMTVhOGZjY2ZjN2RlYWUzMThiM2JjZjdmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdhMDM2NjQ3YzhhYzBmZDI0NjRkYmViMGFkOTE3ZWEzNjhmYjM4MjliNjQ1YjM0ZGVmZDNjNmU5YTNhMTZiNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ee73aacaf01450fb2b67825cd0ce4d1",
+      "statement": "Endpoint and model selection mirror core's order: candidateUrls() tries TR_OLLAMA_URL and OLLAMA_HOST before loopback http://127.0.0.1:11434, resolveEndpoint() records every attempt with its reachability, chooseModel() honors a compatible TR_OLLAMA_EMBED_MODEL pin and otherwise picks the smallest compatible model by size, while pull targets only the first configured loopback origin and reports an unreachable target without trying another.",
+      "evidence": [
+        {
+          "resource": "repo://cli.mjs#L167-L180",
+          "version": "repo-lines-v1:sha256:2007522b5159ed29a1ab2355e9e82e0b90b3a3642d912621e1b1dd533a12a496:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmMzNmRiZGE0YjkwMWY1NDJiZTE3YmY3MjZkODZmOTgxNDhjNWQ3MWM1ZjEyZGRjNWQyYTBmYjIyMWE0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZGQ1NDM4Y2Y1OWE4YTQ5MTVlODQwYzk0ODNlMGM0NWI5YjRjYzNkYTczMWFmNzUyNjgyMWNmOWZiZjQxM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MTg2MTAzNDljNjQzNWE1ZTRlZDNmNDAxNzBkMWJkYTM2NzI5M2NlNWM4ZTkyZjhhOTUwZWEwNjA2MzY3YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4MDE4MjNlOGU1ODc1Y2Y1YjJiNDMwNGEyOWMyY2VlODllMWU1YmExYjgxN2EyMWIxOTkyNGY1YjYxZTNkNGQifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L377-L387",
+          "version": "repo-lines-v1:sha256:e6a0d975756cd811670ba70e85bf33cfe1f567eeba10a947ff9385843f2f7495:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYjJjZGJkZGU0YzQyOGRlMTc5NDA1ZjdlNDc5NWU4MjFkOGQ2YzE2NTBlZTZjZGVhNjI5M2RkMGUyNjljZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwOWMwODdkMzZjYzgwZmUxZDY4ZDhjNjA0NTEzZGEzMjViMzNiOGIwZTM2ODZhMTIwMGI4ZmE2MjQzY2NkZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzNzNmZjgzZWRlNDU4MmE1YmI1YzE4NTE4NzI5MTkyYjc1Y2M1MzBmMGNhYjdlMWY0NmQzN2FmZmViMmI2MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNzAyMGUxMTg2OGJlNDU0MjU3YmYwYWQ1Y2YwY2IwZjE1YWFjZjE1YThmY2NmYzdkZWFlMzE4YjNiY2Y3ZmEifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L57-L62",
+          "version": "repo-lines-v1:sha256:c25eabf787731032ab1837fd9342885d1b7ff6b275fed28e7e298433b23fdb50:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNlNDgwZjg0ZmVhNWU5M2M2OTJiNjE3ZmJjZGVhMGJkOTA2NGZhZDcxMGUzYzczZjcyODQyMmEyNWQ4NTc3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NhZGM1MDU0Yjc3MmVlMWM3MzdlZWEzOTE1MGEwYjVhN2Y4NmRiNjA5MmE2ZWRjMTgwMGIzZWUxN2M2YTI4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM5OGM0MDIyMTk5NDI5NjRmNDVlMmY0MWE2ZmQ3NmJmNWZkMDVkNzk0YjMyZjFmOTE2NTY2Y2VkYzNkOWI4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ0OGZiODc5YTNkYjEzYTE3MzViZjIyNWQyN2ZhNTM4ZDA4NjYzMjFkZGMzZjFiNWFkZGU3NWE4MmY0Y2FmOSJ9"
+        },
+        {
+          "resource": "repo://cli.mjs#L85-L94",
+          "version": "repo-lines-v1:sha256:5815e991967ff45be139a40bb908889a2531902af02d8f0a84875c0c65a89356:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NGRmMWEwZGIxMTQxOGM4OTk4YjdkZTc4OTAwOTA3MTJjZDFkYTExZjg2NTNkMzc5MTY4MWQ4YThiOGI5MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZDU4NDMzZDYxMGFiNWVjOTliOWY3NmRlNTI0YzU2M2Q0MTI1MTliNDRhNDZmNjFhNzMwMDc1MjQzMDIzZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4c5dedafe984c38ab784ffd6f95fd66",
+      "statement": "Hosted fallback is reported as provider 'hosted-fallback' with hosted_fallback 'unknown' and is never resolved by this plugin, because hosted fallback keys belong to the auth plugin (declared in plugin.json and reused via `total-recall auth secret`); provider state is therefore kept separate from credentials and no key is displayed or handled.",
+      "evidence": [
+        {
+          "resource": "repo://DESIGN.md#L98-L98",
+          "version": "repo-lines-v1:sha256:1b4902caead35bcb38da8d87beeb06d28869dfa9fcda43e6b6a0be56e183b33d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI0OTAyY2FlYWQzNWJjYjM4ZGE4ZDg3YmVlYjA2ZDI4ODY5ZGZhOWZjZGE0M2U2YjZhMGJlNTZlMTgzYjMzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI0OTAyY2FlYWQzNWJjYjM4ZGE4ZDg3YmVlYjA2ZDI4ODY5ZGZhOWZjZGE0M2U2YjZhMGJlNTZlMTgzYjMzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFlMDkzMzhiMDY2NDY3NGNhM2I2MzJlZWY4YjQyNGUwODFjYzViNTliMTQ1NTBmNWRjODM1Mjk4MTNmNzY3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZlNWQxNmQyMjY2NTFlNTRkY2VjZGE3YmMwYjUxNDUxNGY2NWEyZDU1MTRmNGYxNWVmMjE5NTEzYmQ5ZGJmMSJ9"
+        },
+        {
+          "resource": "repo://cli.mjs#L186-L201",
+          "version": "repo-lines-v1:sha256:fb2cb1c3c28f04b148cd95bc7b7125ecd2e71b0d801db04723e69e55541836cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNzRkMzhlMmI0YzQ0ZDBjNzUyZmUxYWYyNjQ3ZjJlYzFmYjUwNjgyMGNhNjYxMWE2Y2NhMTczNTBiZWIwNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMWEzYmQ0YmU3MTE4NTdmODFlNTdjNDkxOWMyYWY4OGY5NDc2YTQ1ZGQ1M2M5ODA3MTQ4ZDgwNDc3NmQ5NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3MDc5ZjM5YWZlMDIwNzc4ZDk3ODdlMzI4ODY1NDY5NWZhZTk5ZmE4ZDRjYWQ1NTVlMDI5YjE5YTQ1YzQzM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjZWZhNDNkYmE2YTFjODZmYmJmYmQ5OWJkMDIyNWZlNzY4OTA3ZDA1MTdmMTg3ZTcyM2MwOTg2MjM0Yjg4OWQifQ"
+        },
+        {
+          "resource": "repo://plugin.json#L75-L91",
+          "version": "repo-lines-v1:sha256:749dbce64ea8357e62054035f828282f40be6730925624d9be0abf2a2f4600ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MzhkYTYyYjg5YzNhNTgzZGZiOGU5M2ExNTFjYmQ1ZWY1NDljYTdkZDE4YjZkODY3YjlkZjU1MWY4OTUwZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMTMyNmJmOGUyYTI2OTUxNmFjYTFjYzk3YjdhMmRmMDdlMTEwOWQxODFhZWUxNjBmMzQyYzA0YTI4NzcwZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkZGE1YWI1ZTEyMjhjZjg5ZTc2NjUzNzViMDc3NWMyNWZjZjE5MjQ4YWUyZjIxNWEyNGNiZDgxOTJmMWY4NWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6572ad3418642a695aedbf8af655c83",
+      "statement": "cli.mjs deliberately mirrors core's ollama-embeddings.mjs, vault.mjs and embeddings.mjs rules instead of importing core, because core's logger loads config.mjs which loads the auth owner, so importing core for a read-only status would unlock credentials; a future change must not replace the mirroring with a core import.",
+      "evidence": [
+        {
+          "resource": "repo://cli.mjs#L1-L16",
+          "version": "repo-lines-v1:sha256:9f0d3ee96e3d25a576dd01d791b16bd8d7a0664a9a9d262c11a775404fcb594b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwMGM5ZjhlYWJjNjE5M2FjNWNjMGY3Nzc2NmIzMzUwNDExNzBmNmMzNDEwYTc3MmNkNTg3NTY1OTQzOTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NTI3YmM3ZDZkZjdiNGU5ZmIzMTRkODljNTI2N2U4NTNjNWRhMzE2YTZkOGZlMzcwNjZlODIwNTJhNDczZWMifQ"
+        },
+        {
+          "resource": "repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:9aef233277e21a53c3e4861e113288a8604dcac637637e52a2b3b36c94530e74"
+        }
+      ]
+    },
+    {
+      "id": "claim_249d9a79929847edbc84f56cf29c743e",
+      "statement": "The benchmark measures only a verified local model: it requires provider 'ollama' with locality 'local', sends the neutral fixed BENCHMARK_TEXT rather than vault content, validates each returned vector as 768 finite numbers, and caps samples at 20 within a deadline just under the manifest timeout.",
+      "evidence": [
+        {
+          "resource": "repo://cli.mjs#L423-L485",
+          "version": "repo-lines-v1:sha256:90a1e2c74df160bb8fc85055e4d85a53f52f8cc657d9eb9403dd932f0a3c7c76:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYWJiYmRmNzllMjllZGE2ODk4ODRlMDE0OGVhMzYzNmQ5YjE5NDBlYTRhYTA5ZTU1NTQ4NjA3NmNjOTM2M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NmMxNDllZGIwMWFkZTk2YWZlZGU1ZDkwMDNjM2UzYTgwZjQ1OGQzMDhjOTE4NWNhODFlOTk3OWY2YjhlNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3N2I0MzE3ZWY2MDM5NTg2NzZkYzE2ODU4NTBmNzNmNzlkNTc0NDQyOGNjYjgxODdhY2YyN2I4OTg0NGE1ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhMjY3ODgxMTFhM2RjMjAzOTU3ODk0Y2JlYjhmMmNhYTNjNWFlYzE4ZTk1NWQ0MzE2NzY1MjFiYTg0OWM3ZmIifQ"
+        },
+        {
+          "resource": "repo://plugin.json#L39-L45",
+          "version": "repo-lines-v1:sha256:08a16f58caa266a7b32502346fba5366d0a12094363dfe44d4abe8925d1dfa8c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmY2Q0NzYzY2Y4ZDAxMGY4OTFjZWM1ZTM2NGI5ODliNjhmM2U3YjM5ZTU4MjM0MTg5NjNhMjk4NGU5NjExYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ2ODIxZjk1YjU3ZGFiZDE3ODk0ODdiZjg3Nzg5NGE5MzliMmVhNWNmZDA3ZmE3Zjk1NmQ0Y2FjMDk1ODVkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM4YjBjYmJiY2JmY2NlMTVmMGI0YjkwYzZkZmZkOGEwZGQzMGJkM2Y0OWRhYzI5NWRkZGU3MGU2OTExYzhlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODk3MjhiYWIzNzMxODk0MDViYWMwZWI1YjI3YzY1YmNhZGYzODFjZDIzMDhiOWNlODRlYzEzZTIzZDk5ZTIxOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7bcab9599974884b18e20a5816e6025",
+      "statement": "The vault walk mirrors core's vault.mjs walkMd: every directory is descended except dot-directories and proposals/, and only Markdown nodes whose frontmatter type is 'memory' or 'plugin_record' count as vault nodes, with parse failures counted rather than thrown.",
+      "evidence": [
+        {
+          "resource": "repo://cli.mjs#L167-L204",
+          "version": "repo-lines-v1:sha256:2f721197b7736fcabce7bf79512b7396c6c5f427c1f21f2051fba22e462f1421:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmMzNmRiZGE0YjkwMWY1NDJiZTE3YmY3MjZkODZmOTgxNDhjNWQ3MWM1ZjEyZGRjNWQyYTBmYjIyMWE0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MDdkYjJjOTNlNmYwNGIyMDY2Mjk0NjAyNjVlNTVmODk5ZjM2NmRhODI5NjhmYjE5YjUwOTZkODM4MTBhZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MTg2MTAzNDljNjQzNWE1ZTRlZDNmNDAxNzBkMWJkYTM2NzI5M2NlNWM4ZTkyZjhhOTUwZWEwNjA2MzY3YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYmNlM2ZlYzMwY2U3MDhiM2VjMGI2ZjFjZjJkNmM0YWNlNTUwMzU5MTMxMTNiODRkMGRkNDIwNmU4MjZkZGEifQ"
+        },
+        {
+          "resource": "repo://cli.mjs#L206-L216",
+          "version": "repo-lines-v1:sha256:ad3e056002760a39d31cc84969fd460ec3d389cd4ba0cbb03bf6ac2fd50d4101:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ZGE1NjZhZjU5YjY1MTAzZGM5MThkOGVlMzRkYTMyZmNhN2VlMzNiYzQ3NjA2NDU3NTMxMGE3MTgzMmYzNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-12T20:58:57.103Z"
+    "at": "2026-11-15T12:21:37.679Z"
   }
 }

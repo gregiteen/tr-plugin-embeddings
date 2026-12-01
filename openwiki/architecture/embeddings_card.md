@@ -5,7 +5,7 @@ description: The Embeddings Card is a Total Recall interface for managing local 
 tags: [embeddings, total-recall, architecture]
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-12T20:58:57.103Z
+    at: 2026-11-15T12:21:37.679Z
 sources:
   - id: openwiki-source-ca9eabc24825e6ff0edc2967
     resource: repo://DESIGN.md
