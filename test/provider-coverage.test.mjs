@@ -220,15 +220,6 @@ test('an endpoint with no 768-dim embedder is a hosted fallback of unknown local
   assert.match(s.reason, /768 dims/);
 });
 
-test('TR_EMBEDDINGS_DISABLED reports disabled without probing', async () => {
-  const root = tempDir();
-  const { stdout } = await run(['status', '--json'], { cwd: root, env: { TR_EMBEDDINGS_DISABLED: '1' } });
-  const s = JSON.parse(stdout);
-  assert.equal(s.provider, 'disabled');
-  assert.equal(s.local, false);
-  assert.deepEqual(s.attempts, []);
-});
-
 test('coverage counts only current, correct-width vectors for active nodes', async () => {
   const { root } = brainWithIndex();
   const { stdout, code } = await run(['coverage', '--json'], { cwd: root });
@@ -296,13 +287,13 @@ test('benchmark fails when the served vector has the wrong width', async () => {
 
 test('benchmark rejects an unbounded sample count', async () => {
   const root = tempDir();
-  const { code } = await run(['benchmark', '--count', '5000', '--json'], { cwd: root, env: { TR_EMBEDDINGS_DISABLED: '1' } });
+  const { code } = await run(['benchmark', '--count', '5000', '--json'], { cwd: root });
   assert.equal(code, 2);
 });
 
 test('pull requires an explicit model and targets the resolved endpoint', async () => {
   const root = tempDir();
-  const missing = await run(['pull', '--json'], { cwd: root, env: { TR_EMBEDDINGS_DISABLED: '1' } });
+  const missing = await run(['pull', '--json'], { cwd: root });
   assert.equal(missing.code, 2);
   assert.match(JSON.parse(missing.stdout).reason, /model required/);
 

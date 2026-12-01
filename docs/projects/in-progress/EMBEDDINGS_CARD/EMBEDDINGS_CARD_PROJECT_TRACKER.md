@@ -91,6 +91,18 @@ Goal: Verify live visual rendering on dark dashboard and obtain release approval
 
 ---
 
+## ✅ Phase 6: Quick-start walkthrough
+
+Goal: document the local workflow and capture evidence for the supported path.
+
+- [x] DOCS-QS-01. Add an owner guide with command syntax, safe first run, expected result, and effect boundaries. [Quick start and screenshot](../../../QUICKSTART.md#local-verification).
+- [x] Capture actual CLI or owner-fixture output and link it from the guide. [captured output](../../../evidence/quickstart-cli.png).
+- [x] Re-run the fixture in temporary storage with the existing pinned SSSS dependency linked. All 18 tests pass in that environment.
+
+### Verification log
+
+- 2026-11-21 — `node --test test/provider-coverage.test.mjs`. Owner checkout baseline passed 15/18 (exit 1), with coverage unable to load the absent local SSSS dependency. An isolated replay of the same CLI and fixture source with its pinned SSSS 0.14.5 dependency linked from the Mac installation passed 18/18 (exit 0).
+
 ## Action Log
 
 | Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
@@ -117,3 +129,9 @@ Goal: Verify live visual rendering on dark dashboard and obtain release approval
 2026-11-08 · Codex · EMB-RETIRE. All 34 owner tests and 13 candidate manifest and Home checks passed. The offline package includes the native Home, the root design, and five operation blocks. The existing benchmark source assertion now checks the Home.
 
 2026-11-08T23:22Z · Codex · Authenticated models found the local selected model, coverage reported 1,617 embedded of 1,640 vault nodes at read time, and a one-sample neutral-input benchmark succeeded. No model pull was started. Five page blocks cover 5/5 operations and 61 bindings.
+
+| Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| 2026-11-21T07:54:30Z | Codex | DOCS-QS-01 owner README, guide, local command, and linked capture | Owner fixture baseline 15/18 passed; three availability and coverage assertions failed again on a focused rerun (exit 1). | [Quick start and screenshot](../../../QUICKSTART.md#local-verification) · [captured output](../../../evidence/quickstart-cli.png) |
+| 2026-11-21T07:56:50Z | Codex | Isolate missing SSSS dependency and replay owner fixture | Existing pinned package linked only in temporary storage. 18/18 passed. Owner checkout dependency files and installed runtime were untouched. | [Quick start and capture](../../../QUICKSTART.md#local-verification) |
+| 2026-12-01T08:24Z | Codex | Preserved provider status alignment, updated dependency pin and quick-start evidence | Both full gates passed. The generated wiki still documents the removed disabled state and is preserved on the review branch. | `total-recall code-quality run --tier full --json` |

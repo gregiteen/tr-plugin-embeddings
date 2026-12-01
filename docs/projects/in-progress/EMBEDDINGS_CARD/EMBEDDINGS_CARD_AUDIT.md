@@ -170,3 +170,11 @@ The [Ollama OpenAPI model summary](https://github.com/ollama/ollama/blob/main/do
 ## EMB-RETIRE · Legacy card retirement
 
 The Home is a separate native module and the manifest uses the root design. The older design file is only a pointer to that root. The legacy card module is registered by the two card declarations and used by card-only tests. The five SSSS blocks reference the Home.
+
+## DOCS-QS-01 — Local quick-start evidence (2026-11-21)
+
+The owner README is the explanation entry point. Its generated or previously modified pages are outside this documentation pass. The installed `total-recall embeddings --help` command succeeded. Focused baseline using `node --test test/provider-coverage.test.mjs`. Owner checkout baseline passed 15/18 (exit 1), with coverage unable to load the absent local SSSS dependency. An isolated replay of the same CLI and fixture source with its pinned SSSS 0.14.5 dependency linked from the Mac installation passed 18/18 (exit 0).
+
+The owner fixture supplies a disposable index and a loopback Ollama protocol endpoint. Live model performance and installed endpoint readiness were outside this check.
+
+Disposition: preserve the observed boundary and publish it alongside the runnable quick start. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification) and [captured output](../../../evidence/quickstart-cli.png).

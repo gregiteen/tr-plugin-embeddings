@@ -96,10 +96,14 @@ Core's `ollama-embeddings.mjs` and `vault.mjs` import `logger.mjs`, which import
 
 - **Endpoint** (`ollama-embeddings.mjs` `resolveOllamaEndpoint`): `TR_OLLAMA_URL`, then `OLLAMA_HOST`, then loopback. The first endpoint whose `/api/tags` returns a `models` array wins.
 - **Model** (`selectEmbeddingModel`): only a declared `embedding` capability counts, with no name hint. The family-scoped `<family>.embedding_length` must equal 768. `TR_OLLAMA_EMBED_MODEL` is preferred when viable; otherwise the smallest viable model wins.
-- **Locality**: a loopback endpoint is `local`. Any other host is `remote`, meaning text leaves this host. With no viable model, core falls through to hosted providers whose keys come from the auth owner (`config.mjs:131-143`). The plugin reports that as `hosted_fallback: "unknown"` and never infers it from ambient variable names. `TR_EMBEDDINGS_DISABLED=1` is `disabled`.
+- **Locality**: a loopback endpoint is `local`. Any other host is `remote`, meaning text leaves this host. With no viable model, core falls through to hosted providers whose keys come from the auth owner (`config.mjs:131-143`). The plugin reports that as `hosted_fallback: "unknown"` and never infers it from ambient variable names. Status always probes the normal configured and loopback candidates.
 - **Coverage** (`vault.mjs` `loadNodes`, `embeddings.mjs` `nodeToEmbedText`/`buildEmbeddingsIndex`): the denominator is `type: memory|plugin_record` nodes, parsed with the same SSSS frontmatter parser and skipping dot directories and `proposals/`. A row is compatible only when its slug is active, its vector is 768 finite numbers, and its `content_sha256` equals sha256 of the core embed text. Every other row is counted as stale, mismatched or orphaned, and active nodes without a row are missing. The database is opened read-only through `node:sqlite`.
 - **Benchmark/pull**: the documented `/api/embed` and `/api/pull` run against the resolved endpoint and are reported by name. Pull requires an explicit model and declares `timeout_ms` so the host runner (30 s default) does not kill it. The benchmark validates each vector's width. Core's own build still posts to the legacy `/api/embeddings`, a core gap recorded in the tracker.
 
 ## EMB-RETIRE · Legacy card retirement
 
 The existing native Home owns the UI and loads the root design. Auth verifies the dashboard session. Remove both legacy card registrations and their unused files.
+
+## DOCS-QS-01 — Workflow evidence boundary
+
+The owner README links to authored documentation under `docs/`. The quick start describes local execution separately from configured runtime behavior. The owner fixture supplies a disposable index and a loopback Ollama protocol endpoint. Live model performance and installed endpoint readiness were outside this check. The capture is stored once and linked from the [Quick start and screenshot](../../../QUICKSTART.md#local-verification).

@@ -62,3 +62,7 @@ The developer or autonomous agent operator needs an interactive console for on-d
 ## EMB-RETIRE · Legacy card retirement
 
 Ship the existing authenticated Embeddings Home, root design, and five operation blocks as the package interface.
+
+## DOCS-QS-01 — Quick-start acceptance
+
+Link the owner explanation to a repeatable first workflow and a useful next workflow. Describe prerequisites, output, and the boundary between local reads, writes, and provider use. The evidence must say which behavior was actually exercised. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification).

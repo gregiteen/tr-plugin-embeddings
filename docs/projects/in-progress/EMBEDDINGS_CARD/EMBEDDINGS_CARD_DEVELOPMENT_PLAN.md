@@ -56,3 +56,9 @@ For EMB-B1 and EMB-B3, verify a loopback server advertising an upstream model, a
 ## EMB-RETIRE · Legacy card retirement
 
 Remove the legacy registrations, unused card and pointer, and card-specific tests. Run the owner test suite, candidate manifest and Home recorder, and offline package listing.
+
+## DOCS-QS-01 — Quick-start verification plan
+
+1. Read the manifest, command help, and owner implementation.
+2. Run the selected local CLI or isolated fixture and record its output and exit status.
+3. Link the quick start and one shared capture, then verify all added relative links and whitespace. The [Quick start and screenshot](../../../QUICKSTART.md#local-verification) carries the outcome.
