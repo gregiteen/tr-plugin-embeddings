@@ -137,3 +137,7 @@ Goal: document the local workflow and capture evidence for the supported path.
 | 2026-12-01T08:24Z | Codex | Preserved provider status alignment, updated dependency pin and quick-start evidence | Both full gates passed. The generated wiki still documents the removed disabled state and is preserved on the review branch. | `total-recall code-quality run --tier full --json` |
 
 - 2026-12-01T21:02:10Z — Codex verified the owner dependency update to SSSS 0.14.8. The configured gate commands passed on the Mac mini. Project scaffold repair separately reported a current 0.14.8 receipt.
+
+- 2026-12-04T01:01Z — Codex audited release `0.2.5` from `7a9a07d`. Full run `7f2a61a9-511c-4208-940b-a1b1108cee7a` passed 33 tests. The compliance gate failed because the shipped skill still declared `0.2.0`. Align the skill with `plugin.json` at the existing release version and rerun both gates. The package dry run contains that skill and the native Home. The generated wiki draft remains separate on origin at `929c2ca` because it still describes the retired disabled state.
+
+- 2026-12-04T01:01Z — Codex aligned the skill metadata at `0.2.5` and reran full Code Quality. Both gates passed in run `1cdfcab9-67a5-4e33-b002-7e9a408fdee3`, with 33 tests passed and no failures or skips. Neither the runtime nor the plugin version changed.
