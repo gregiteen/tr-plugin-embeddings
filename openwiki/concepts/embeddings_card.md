@@ -1,67 +1,31 @@
 ---
-type: system-component
+type: concept
 title: Embeddings Card
-description: A console for monitoring and managing on-device vector embeddings in the Total Recall memory vault.
-tags: [embeddings, vector-engine, monitoring, operator-console]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T20:58:57.103Z
-sources:
-  - id: openwiki-source-ca9eabc24825e6ff0edc2967
-    resource: repo://DESIGN.md
-  - id: openwiki-source-ae8bd5bd3e46f7178b5af6d1
-    resource: repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-12T20:58:57.103Z" }
+description: The native Embeddings Home panel, tr-embeddings-home, what each section reports and the invariants it keeps.
+tags: [embeddings, ui, home, web-component]
 ---
 
 # Embeddings Card
 
-The Embeddings Card is a specialized operator console designed for monitoring and managing the vector embeddings used by the Total Recall memory vault. It provides real-time insights into embedding coverage, model status, and performance metrics, ensuring operators can verify the health and locality of their vector data.
+The plugin's page is the custom element `tr-embeddings-home`, defined in [ui/home.js](../../ui/home.js) and declared in [plugin.json](../../plugin.json) as the `home` panel (`ui.home: "home"`, design tokens in [DESIGN.md](../../DESIGN.md)). Earlier documentation called it `<tr-embeddings-card>`; no element by that name exists in the code. The project that built it is still named EMBEDDINGS_CARD ([project page](../projects/embeddings_card.md)).
 
-## Key Responsibilities
+## Sections
 
-1. **Visual Semantic Coverage Gauge**:
-   - Displays the percentage of the Total Recall vault that has computed embeddings via an SVG circular progress meter.
-   - Shows embedded chunk counts versus total memory vault facts.
+Provider, Vault coverage, Models on the endpoint, Credentials, Benchmark and Pull a model ([ui/home.js:263-300](../../ui/home.js)).
 
-2. **Model Roster & Status**:
-   - Lists available embedding models, their vector dimensions, and on-device status.
-   - Queries local models using `host.run('models', ['--json'])` to fetch model details.
+- **Provider**: a locality chip (`Local`, `Remote` or `Unknown`), provider, endpoint, selected model, vector width, the reason text and every endpoint attempt.
+- **Vault coverage**: the usable percentage and counts for Usable, Stale, Wrong width, Missing and Orphaned rows, plus indexing model, row count, index size, unparseable files and brain path. Non-`ok` index states are shown with their reason. See [Coverage classification](coverage_classification.md).
+- **Models**: each row shows width, `embeds`/`no embedding`, `vault-compatible`/`not usable` and an `upstream` tag; the selected model is marked.
+- **Credentials**: shows `hosted_fallback` and states that the Auth owner holds provider keys.
+- **Benchmark**: a Samples input (1 to 20, default 10) and a Run button.
+- **Pull**: a model-name input and a Pull button. It reloads status and models after success.
 
-3. **Benchmark Latency Monitoring**:
-   - Measures and displays per-vector calculation time in milliseconds and throughput metrics.
-   - Executes benchmarks on demand via `host.run('benchmark', ['--json'])`.
+## Invariants
 
-4. **Structured Vector Inspector**:
-   - Replaces raw terminal dumps with a structured interface for inspecting vector data.
-   - Shows database paths (e.g., `embeddings.db`), engine status, and an on-device locality badge.
+- `status` and `models` are read on open and on Refresh; benchmark and pull run only on a click ([ui/home.js:72-121](../../ui/home.js)).
+- Values the operations do not report render as `—`; failures and `ok: false` bodies are shown as failures, not as zero.
+- The locality chip has three states. The `disabled` state was removed from the code and from [ui/chunks/status.md](../../ui/chunks/status.md) in commit `065c154`. [DESIGN.md](../../DESIGN.md) still lists "unknown or disabled" under `locality-chip`.
+- Inputs and buttons have a 44px minimum height; `prefers-reduced-motion` shortens transitions; the grid uses `minmax(min(300px, 100%), 1fr)` so the page fits a 360px viewport (commit `9f2037b`).
+- The panel uses the `host.run` bridge and tolerates parsed JSON, a raw string or a `{stdout}` envelope ([ui/home.js:33-39](../../ui/home.js)).
 
-
-## Design & Compliance
-
-- **Zero Templates**: Every UI element is custom-built for vector pipeline monitoring.
-- **Single Source of Truth (SSOT)**: Data is fetched directly from the vector engine via JSON operations, ensuring accuracy.
-- **Operator Actions**:
-  - Actions like refresh, benchmark, and model pulls are explicitly triggered by the operator.
-  - No mutations (e.g., benchmark runs) are performed on load.
-- **Ergonomics & Accessibility**:
-  - Touch targets are at least 44px for interactive elements.
-  - Complies with `prefers-reduced-motion` settings.
-
-## Data Contracts
-
-- **Provider State**: Includes provider, endpoint, locality, selected model, and vector dimensions.
-- **Coverage Metrics**: Reports usable vectors as a percentage, alongside stale, wrong-width, missing, and orphaned counts.
-- **Model Details**: Displays model architecture (e.g., `nomic-embed-text`), dimensions, and compatibility with the vault.
-
-## Constraints & Invariants
-
-- **Credentials Handling**: Fallback keys are managed by the Auth owner; the Embeddings Card does not display or handle them.
-- **Locality Badge**: The "on-device" badge is only shown if the locality is verified as `local`.
-- **Error Handling**: Non-`ok` states (e.g., unreachable endpoints) are displayed explicitly, not as 0% coverage.
-
-
-## Related Pages
-
-- [Embeddings Card Architecture](../architecture/embeddings_card.md)
-- [Embeddings Card Workflows](../workflows/embeddings_card_operations.md)
+Agent-facing descriptions of each operation live in [ui/chunks/](../../ui/chunks/) (`status`, `coverage`, `models`, `benchmark`, `pull`). Related: [architecture](../architecture/embeddings_card.md), [operations](../workflows/embeddings_card_operations.md).

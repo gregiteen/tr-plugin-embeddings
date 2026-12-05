@@ -1,3 +1,10 @@
+---
+title: Projects Index
+description: Lists the project pages of the Embeddings plugin.
+type: overview
+tags: [embeddings, projects, index]
+---
+
 # Files
 
-- [Embeddings Card Project](embeddings_card.md) - Documentation of the architecture, development, and tracking for the Total Recall plugin's vector embeddings monitoring card.
+- [EMBEDDINGS_CARD project](embeddings_card.md) - The five-file project that produced the Embeddings Home and CLI, with its status.

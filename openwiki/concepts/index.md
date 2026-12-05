@@ -1,3 +1,11 @@
+---
+title: Concepts Index
+description: Lists the concept pages of the Embeddings plugin.
+type: overview
+tags: [embeddings, concepts, index]
+---
+
 # Files
 
-- [Embeddings Card](embeddings_card.md) - A console for monitoring and managing on-device vector embeddings in the Total Recall memory vault.
+- [Embeddings Home](embeddings_card.md) - What the native Home panel shows and the invariants it keeps.
+- [Coverage classification](coverage_classification.md) - How index rows are classified against the vault.

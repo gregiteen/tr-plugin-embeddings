@@ -1,93 +1,64 @@
 ---
-type: workflow
+type: reference
 title: Embeddings Card Operations
-description: Workflows for monitoring and managing the Embeddings Card system, including benchmarks, model pulls, and coverage checks.
-tags: [embeddings, operations, monitoring]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T20:58:57.103Z
-sources:
-  - id: openwiki-source-18253ad4a8236cc6651d86dd
-    resource: repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md
-  - id: openwiki-source-4fac6d67bc4ae44403aedb90
-    resource: repo://plugin.json
-generated: { by: "openwiki/0.7.3", at: "2026-11-12T20:58:57.103Z" }
+description: Reference for the five total-recall embeddings subcommands, their flags, environment variables, timeouts, exit codes and failure behavior.
+tags: [embeddings, cli, operations, ollama]
 ---
 
 # Embeddings Card Operations
 
-This page documents the operational workflows for managing the Embeddings Card system, including monitoring coverage, pulling models, and running benchmarks.
+Entry point: `total-recall embeddings <subcommand> [options]`, handled by [cli.mjs](../../cli.mjs) and declared in [plugin.json](../../plugin.json). The first argument defaults to `status`; `--help`, `-h` or `help` prints usage ([cli.mjs:504-533](../../cli.mjs)). An unknown subcommand prints an error and sets exit code 2.
 
-## System Overview
+| Subcommand | Effect | Manifest timeout | Purpose |
+| --- | --- | --- | --- |
+| `status` | read | none (refreshed every 60 s per `status.refresh_seconds`) | Provider, model, locality and vault coverage |
+| `models` | read | none | Models on the endpoint and which can embed |
+| `pull <model>` | write | 600000 ms | Pull a named local model |
+| `benchmark [--count <n>]` | read | 300000 ms | Latency per embedding and projected full-vault time |
+| `coverage` | read | none | Current, correct-width vector counts |
 
-The Embeddings Card (`<tr-embeddings-card>`) operates within an isolated iframe sandbox managed by Total Recall. It communicates with the host system via `host.run()` to fetch structured vector coverage, local model inventory, and benchmark data.
+Every subcommand accepts `--json`.
 
-### Key Components
-1. **Semantic Coverage Gauge**: Displays the percentage of memory vault nodes indexed in vector space.
-2. **Local Model Roster**: Lists available local models, including their dimensions and download status.
-3. **Benchmark Latency Meter**: Measures on-device vector projection speed in milliseconds.
-4. **Invariant Shield Badge**: Ensures strict on-device rules are enforced.
+## Endpoint resolution
 
-## Operational Workflows
+Candidates are `TR_OLLAMA_URL`, then `OLLAMA_HOST`, then `http://127.0.0.1:11434`; duplicates are dropped ([cli.mjs:68-71](../../cli.mjs)). Values may be `host`, `host:port` or a URL; credentials, query, fragment or a path make a value invalid, and `http` without a port gets `11434` ([cli.mjs:54-65](../../cli.mjs)). The first candidate whose `/api/tags` answers with a `models` array within 2500 ms wins, and every attempt is recorded in `attempts`. Redirects are errors.
 
-### 1. Monitoring Coverage
-To check the current vector coverage of your vault nodes:
-```javascript
-const coverage = await this.host.run('coverage', ['--json']);
-```
+Locality is `local` only for `localhost`, `::1` or `127.*`; other hosts are `remote`. A selected model that reports `remote_host` or `remote_model` makes locality `remote` even on loopback ([cli.mjs:74-80](../../cli.mjs), [cli.mjs:142](../../cli.mjs), [cli.mjs:179](../../cli.mjs)).
 
-The response includes:
-- `percentage`: Coverage percentage.
-- `totalNodes`: Total nodes in the vault.
-- `embeddedNodes`: Nodes with valid vectors.
-- `model`: Active model name.
-- `dimensions`: Vector dimensions.
-- `locality`: Whether the model is `on-device` or `remote`.
+## Model selection
 
-### 2. Listing Available Models
-To list all available models and their embedding capabilities:
-```javascript
-const models = await this.host.run('models', ['--json']);
-```
+Each model is described through `/api/show` (5 s timeout). It is **embedding-capable** only if `capabilities` includes `embedding`, never by name. Its width is the `<family>.embedding_length` entry. A model is **compatible** when it embeds at exactly 768 dimensions, the vault width. `TR_OLLAMA_EMBED_MODEL` selects a viable model by full name or by the part before `:`; otherwise the smallest viable model by size is chosen ([cli.mjs:120-158](../../cli.mjs)).
 
-### 3. Pulling a Model
-To download a specific model onto the local endpoint:
-```javascript
-const result = await this.host.run('pull', ['<model-name>']);
-```
-- **Timeout**: The operation has a default timeout of 10 minutes (`600000 ms`).
+## status
 
-### 4. Running Benchmarks
-To measure the latency of vector projections:
-```javascript
-const benchmark = await this.host.run('benchmark', ['--json']);
-```
-- **Timeout**: The operation has a default timeout of 5 minutes (`300000 ms`).
+Reports `plugin`, `configured_urls`, `provider`, `endpoint`, `locality`, `local` (true only when locality is `local`), `selected_model`, `embedding_dims`, `hosted_fallback`, `reason`, `attempts` and `brain` (directory plus the [coverage](../concepts/coverage_classification.md) report, or `null` when no brain is found) ([cli.mjs:331-357](../../cli.mjs)).
 
-## Data Flow
-The Embeddings Card queries the Total Recall Vector Engine, which manages:
-- SQLite vector tables (`embeddings.db`).
-- Local on-device runner (`nomic-embed-text`).
+- `provider: ollama` with `hosted_fallback: not-used` when a compatible model is selected.
+- `provider: hosted-fallback`, `locality: unknown`, `hosted_fallback: unknown` when no endpoint answers or no model embeds at 768 dims. Keys for hosted providers belong to the Auth owner and are not inspected ([cli.mjs:160-183](../../cli.mjs)).
+- **There is no `disabled` provider or locality.** The earlier `TR_EMBEDDINGS_DISABLED=1` short circuit was removed in commit `065c154`; the variable is no longer read.
 
-## Design Tokens
-All styling adheres to the following design tokens:
-- Background: `var(--bg-secondary, #07171d)`
-- Text Primary: `var(--text-primary, #ecfeff)`
-- Text Secondary: `var(--text-secondary, #67e8f9)`
-- Border Line: `var(--border, #164e63)`
-- Accent Brand: `var(--card-accent, #06b6d4)`
+## models
 
-## Failures and Fallbacks
-- If operations fail, the interface renders fail-closed dashes (`—`) without mock data.
-- The system reports `hosted_fallback: "unknown"` if no viable model is found.
+Prints `url`, `reachable`, `locality`, `vault_dims`, `selected` and per-model rows (`name`, `size`, `described`, `embedding_capable`, `dims`, `compatible`, `upstream`). With no reachable endpoint it prints `reachable: false` with `attempts` and exits 1 ([cli.mjs:367-385](../../cli.mjs)).
 
-## CLI Commands
-The plugin supports the following CLI subcommands:
-- `status`: Provider, model, locality, and vault coverage.
-- `models`: List models and their embedding capabilities.
-- `pull`: Download a specific model.
-- `benchmark`: Measure embedding latency.
-- `coverage`: Check vault node vector coverage.
+## pull
 
-<!-- openwiki: broken internal link [../projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md] file "../projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-For more details, refer to the [Embeddings Card Architecture](../projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md).
+`total-recall embeddings pull <model> [--json]`.
+
+- No model: exit 2, reason `model required`.
+- The endpoint is `TR_OLLAMA_URL`, else `OLLAMA_HOST`, else loopback, and must be a loopback origin; otherwise exit 2 (`pull requires a configured loopback Ollama origin`). Unlike status, pull does not fall back across candidates.
+- Endpoint unreachable: exit 1.
+- Models already reported as upstream, or names ending in `:cloud` or `-cloud`, are refused with exit 2 (`pull requires a local model`).
+- It POSTs `/api/pull` with `stream: false` and a 590000 ms deadline, and succeeds only when the body's `status` is `success`. Success JSON is `{ok, model, url, locality: "local"}` ([cli.mjs:387-423](../../cli.mjs)).
+
+## benchmark
+
+`total-recall embeddings benchmark [--count <n>] [--json]`. `--count` must be an integer from 1 to 20 (default 10), otherwise exit 2. It fails with exit 1 when no 768-dim embedding model exists, when locality is not `local`, on any non-OK response, on a non-numeric vector, on a vector whose width is not 768, or after a 280000 ms total deadline (each request is capped at 30 s). Input is a fixed neutral sentence, never vault text. Output: `url`, `locality`, `model`, `dims`, `samples`, `ms_per_embedding`, `min_ms`, `max_ms`, `vault_nodes` and `projected_minutes` ([cli.mjs:425-483](../../cli.mjs)).
+
+## coverage
+
+Reports the [coverage classification](../concepts/coverage_classification.md) for the resolved brain. With no brain it prints `ok: false` and exits 1. State `unreadable` exits 1; `ok` and `no-index` exit 0. When stale, missing or wrong-width vectors exist it advises `total-recall compile` ([cli.mjs:485-502](../../cli.mjs)).
+
+## Using the operations from the Home panel
+
+The [Home panel](../concepts/embeddings_card.md) calls `host.run('status', ['--json'])` and `host.run('models', ['--json'])` on open and refresh, `benchmark --count <n> --json` and `pull <model> --json` only when the operator clicks.

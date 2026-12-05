@@ -1,3 +1,10 @@
+---
+title: Architecture Index
+description: Lists the architecture pages of the Embeddings plugin.
+type: overview
+tags: [embeddings, architecture, index]
+---
+
 # Files
 
-- [Embeddings Card Architecture](embeddings_card.md) - The Embeddings Card is a Total Recall interface for managing local embedding models, vector coverage, and benchmark data. It integrates with the Total Recall host system to provide real-time insights into vector indexing and model performance.
+- [Embeddings Home architecture](embeddings_card.md) - How the CLI, provider selection, coverage reader and native Home panel connect.

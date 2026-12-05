@@ -1,64 +1,38 @@
 ---
 type: guide
-title: OpenWiki Quickstart
-description: A step-by-step guide to understanding and using OpenWiki, the knowledge graph and documentation system integrated with Total Recall.
-tags: [openwiki, documentation, total recall]
-sources:
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-10T02:31:45.228Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T23:01:54.086Z
+title: Embeddings Plugin Quickstart
+description: Entry point for the tr-plugin-embeddings OpenWiki, with the commands to inspect the embedding provider, models and vault vector coverage, and links to every page.
+tags: [embeddings, quickstart, total-recall, ollama]
 ---
 
-# OpenWiki Quickstart
+# Embeddings Plugin Quickstart
 
-Welcome to OpenWiki! This guide will help you get started with using OpenWiki for documentation and knowledge management.
+`tr-plugin-embeddings` (plugin id `embeddings`, version `0.2.5`) is a Total Recall plugin that reports which provider and model serve embeddings, whether that endpoint is on this machine, and how much of a brain's vault has a usable vector ([plugin.json](../plugin.json), [cli.mjs](../cli.mjs)). It never builds the index: `total-recall compile` owns `embeddings.db`, and the plugin opens it read-only ([cli.mjs:6-10](../cli.mjs)).
 
-## Key Features
+## First commands
 
-- **Knowledge Graph**: OpenWiki maintains a semantic knowledge graph of concepts and relationships
-- **Documentation System**: Generates and manages documentation from source code annotations  
-- **Total Recall Integration**: Tightly integrated with Total Recall's memory and task management system
-- **Evidence-based Claims**: Documents contain verifiable claims backed by source code evidence
+```sh
+total-recall embeddings --help
+total-recall embeddings coverage --json
+total-recall embeddings status --json
+total-recall embeddings benchmark --count 1 --json
+```
 
-## Getting Started
+Running `total-recall embeddings` with no subcommand runs `status` ([cli.mjs:506](../cli.mjs)). Run `coverage` from the brain you intend to measure: the brain is `./.agent/skills/total-recall` when it contains `memory-vault`, otherwise `~/.agent/skills/total-recall` ([cli.mjs:40-49](../cli.mjs)). The repository's own walkthrough is [docs/QUICKSTART.md](../docs/QUICKSTART.md).
 
-### Accessing OpenWiki Documentation
+## Pages
 
-1. OpenWiki pages are available in the `openwiki/` directory of repositories
-2. Use `total-recall openwiki` CLI commands to search and access documentation:
-   ```bash
-   total-recall openwiki search "<topic>"
-   total-recall openwiki read "<page>" 
-   ```
+| Page | Type | Subject |
+| --- | --- | --- |
+| [Embeddings Home architecture](architecture/embeddings_card.md) | architecture | CLI, provider selection, native Home panel and how they connect |
+| [Embeddings Home](concepts/embeddings_card.md) | concept | What the Home panel shows and its invariants |
+| [Coverage classification](concepts/coverage_classification.md) | concept | How index rows become usable, stale, wrong width, missing or orphaned |
+| [Embeddings operations](workflows/embeddings_card_operations.md) | reference | Subcommands, flags, environment, timeouts and failure behavior |
+| [Embeddings skill](skills/embeddings_skill.md) | reference | The shipped `skills/embeddings/SKILL.md` |
+| [EMBEDDINGS_CARD project](projects/embeddings_card.md) | concept | The five-file project and its current status |
 
-### Writing Documentation  
+Section indexes: [architecture](architecture/index.md), [concepts](concepts/index.md), [workflows](workflows/index.md), [skills](skills/index.md), [projects](projects/index.md). The top-level [index](index.md) lists them all.
 
-1. Start with the README.md or other existing documentation files
-2. Use Markdown syntax with OpenWiki annotations:
-   ```markdown
-   <!-- OPENWIKI:START -->
-   ```
-3. Add claims backed by evidence from source code:
-   ```markdown
-   The authentication system uses JWT tokens [repo://src/auth/index.ts#L42-L58]
-   ```
+## Tests
 
-### Maintaining Documentation
-
-1. Run `total-recall openwiki refresh` to update generated pages
-2. Verify documentation accuracy against source code changes
-3. Check for stale or unresolved claims using `total-recall openwiki status`
-
-## Next Steps
-
-<!-- openwiki: broken internal link [../architecture/index.md] file "../architecture/index.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- Read the [Architecture Guide](../architecture/index.md) for system overview  
-<!-- openwiki: broken internal link [../style-guide.md] file "../style-guide.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- Review [Writing Style Guidelines](../style-guide.md) for documentation best practices
-<!-- openwiki: broken internal link [../advanced/index.md] file "../advanced/index.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- Explore [Advanced Features](../advanced/index.md) for customization options
-
-For more information, use `total-recall context "OpenWiki documentation task"` to get task-specific guidance.
+`npm test` runs `node --test test/*.test.mjs` ([package.json](../package.json)). The suites are `cli.test.mjs`, `manifest.test.mjs`, `provider-coverage.test.mjs` and `ui-home-chunks.test.mjs` under [test/](../test/).

@@ -1,3 +1,10 @@
+---
+title: Workflows Index
+description: Lists the workflow and reference pages of the Embeddings plugin.
+type: overview
+tags: [embeddings, workflows, index]
+---
+
 # Files
 
-- [Embeddings Card Operations](embeddings_card_operations.md) - Workflows for monitoring and managing the Embeddings Card system, including benchmarks, model pulls, and coverage checks.
+- [Embeddings operations](embeddings_card_operations.md) - Subcommands, flags, environment variables, timeouts and failure behavior.
