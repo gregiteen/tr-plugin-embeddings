@@ -1,3 +1,10 @@
-# Files
+---
+title: Embeddings Concepts
+description: Find the overview of provider locality, model selection, and index coverage in Embeddings Home.
+type: overview
+tags: [embeddings, concepts]
+---
 
-- [Embeddings Card](embeddings_card.md) - A console for monitoring and managing on-device vector embeddings in the Total Recall memory vault.
+# Embeddings Concepts
+
+- [Embeddings Home](embeddings_card.md)

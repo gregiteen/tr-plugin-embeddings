@@ -1,64 +1,25 @@
 ---
-type: guide
 title: OpenWiki Quickstart
-description: A step-by-step guide to understanding and using OpenWiki, the knowledge graph and documentation system integrated with Total Recall.
-tags: [openwiki, documentation, total recall]
-sources:
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-10T02:31:45.228Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T23:01:54.086Z
+description: Inspect coverage and see which embedding provider and model the plugin selects.
+type: guide
+tags: [openwiki, embeddings, coverage]
 ---
 
 # OpenWiki Quickstart
 
-Welcome to OpenWiki! This guide will help you get started with using OpenWiki for documentation and knowledge management.
+From the intended Total Recall project root, inspect the existing index and the configured provider.
 
-## Key Features
+```sh
+total-recall embeddings --help
+total-recall embeddings coverage --json
+total-recall embeddings status --json
+```
 
-- **Knowledge Graph**: OpenWiki maintains a semantic knowledge graph of concepts and relationships
-- **Documentation System**: Generates and manages documentation from source code annotations  
-- **Total Recall Integration**: Tightly integrated with Total Recall's memory and task management system
-- **Evidence-based Claims**: Documents contain verifiable claims backed by source code evidence
+Coverage reads the vault and index on disk. The handler checks for `.agent/skills/total-recall/memory-vault` under the working directory first and then under `$HOME`. Check `brain` in the coverage result to confirm which vault it measured. A `no-index` state means the database is absent and the coverage percent is `null`. Total Recall owns index creation and rebuild through `total-recall compile`. [Brain lookup](../cli.mjs#L39), [Coverage handler](../cli.mjs#L485)
 
-## Getting Started
+Status probes the configured and loopback Ollama candidates for the selected model and its locality. When it reports `"local": true`, measure one sample with `total-recall embeddings benchmark --count 1 --json`. This sends a fixed neutral sentence to the selected model. A pull changes the local endpoint's model store and requires an explicit model name. [Provider report](../cli.mjs#L165), [CLI operations](../cli.mjs#L387)
 
-### Accessing OpenWiki Documentation
-
-1. OpenWiki pages are available in the `openwiki/` directory of repositories
-2. Use `total-recall openwiki` CLI commands to search and access documentation:
-   ```bash
-   total-recall openwiki search "<topic>"
-   total-recall openwiki read "<page>" 
-   ```
-
-### Writing Documentation  
-
-1. Start with the README.md or other existing documentation files
-2. Use Markdown syntax with OpenWiki annotations:
-   ```markdown
-   <!-- OPENWIKI:START -->
-   ```
-3. Add claims backed by evidence from source code:
-   ```markdown
-   The authentication system uses JWT tokens [repo://src/auth/index.ts#L42-L58]
-   ```
-
-### Maintaining Documentation
-
-1. Run `total-recall openwiki refresh` to update generated pages
-2. Verify documentation accuracy against source code changes
-3. Check for stale or unresolved claims using `total-recall openwiki status`
-
-## Next Steps
-
-<!-- openwiki: broken internal link [../architecture/index.md] file "../architecture/index.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- Read the [Architecture Guide](../architecture/index.md) for system overview  
-<!-- openwiki: broken internal link [../style-guide.md] file "../style-guide.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- Review [Writing Style Guidelines](../style-guide.md) for documentation best practices
-<!-- openwiki: broken internal link [../advanced/index.md] file "../advanced/index.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- Explore [Advanced Features](../advanced/index.md) for customization options
-
-For more information, use `total-recall context "OpenWiki documentation task"` to get task-specific guidance.
+- [Embeddings Home](concepts/embeddings_card.md) explains provider status and coverage as shown in the dashboard.
+- [Embeddings operations](workflows/embeddings_card_operations.md) covers model listing, benchmarking, and pulls.
+- [Owner quick start and fixture evidence](../docs/QUICKSTART.md#local-verification) records a loopback test with a disposable index.
+- [Wiki index](index.md) links to the architecture, skill, verification guide, and project records.

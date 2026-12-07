@@ -1,3 +1,11 @@
-# Files
+---
+title: Embeddings Workflows
+description: Find the operator commands and repository verification guide.
+type: overview
+tags: [embeddings, workflows, verification]
+---
 
-- [Embeddings Card Operations](embeddings_card_operations.md) - Workflows for monitoring and managing the Embeddings Card system, including benchmarks, model pulls, and coverage checks.
+# Embeddings Workflows
+
+- [Embeddings operations](embeddings_card_operations.md)
+- [Repository verification](verification.md)

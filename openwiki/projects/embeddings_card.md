@@ -1,126 +1,26 @@
 ---
-type: project
-title: Embeddings Card Project
-description: Documentation of the architecture, development, and tracking for the Total Recall plugin's vector embeddings monitoring card.
-tags: [vector, embeddings, monitoring, web-component]
-sources:
-  - id: openwiki-source-18253ad4a8236cc6651d86dd
-    resource: repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md
-  - id: openwiki-source-ae8bd5bd3e46f7178b5af6d1
-    resource: repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md
-  - id: openwiki-source-9c2a54ed85a1060c95b6cccd
-    resource: repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-04T21:00:46.217Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T20:58:57.103Z
+title: Embeddings Home Project
+description: Find the project audit, requirements, architecture, development plan, and recorded verification.
+type: reference
+tags: [embeddings, project, verification]
 ---
 
-# Embeddings Card Project
+# Embeddings Home Project
 
-## Overview
-The Embeddings Card (`<tr-embeddings-card>`) is a web component designed to monitor Total Recall's semantic indexing capabilities. It replaces legacy template-based metrics with a purpose-built vector analysis console, focusing on:
-- Semantic coverage percentage visualization
-- On-device model roster and status
-- Vector dimension analysis
-- Per-chunk latency metrics
+`EMBEDDINGS_CARD` is the in-progress project for the Embeddings Home and CLI. The native Home has replaced the former card, and the five operation blocks reference the Home panel. [Plugin manifest](../../plugin.json), [Home and chunk tests](../../test/ui-home-chunks.test.mjs), [Project tracker](../../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md)
 
-## Architecture
+The tracker records a December 4, 2026 UTC verification of the standalone `0.2.5` release and matching skill on the Mac mini, cloud, and MacBook. Staged verification of the refreshed core bundle is a separate acceptance item. The [owner quick start and capture](../../docs/QUICKSTART.md#local-verification) document a disposable vault and loopback fixture run. [Project tracker](../../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md)
 
-### System Components
-The card operates within an isolated iframe sandbox, communicating with the Total Recall host system via `host.run()`:
+## OpenWiki refresh
 
-```mermaid
-flowchart TD
-    A[Total Recall Host] -->|host.run()| B[tr-embeddings-card]
-    B -->|coverage --json| C[Vector Engine]
-    B -->|models --json| D[Local Models]
-    B -->|benchmark --json| E[Timing Stats]
-    C --> F[SQLite Database]
-    D --> G[Model Weights]
-```
+Reviewed the changes from `2ce25e0` through `fbb9e28` and reconciled the wiki with the native Home, provider reporting, CLI operations, and shipped skill. Retained the former Agent Runtime page as a pointer to the current architecture. [Architecture](../architecture/embeddings_card.md), [Agent Runtime](../architecture/agent-runtime.md), [Operations](../workflows/embeddings_card_operations.md), [Skill and package](../skills/embeddings.md)
 
-### Data Contracts
-The card consumes JSON structured as:
-```typescript
-interface VectorCoverage {
-  percentage: number;
-  totalNodes: number;
-  embeddedNodes: number;
-  model: string;
-  dimensions: number;
-  locality: 'on-device' | 'remote';
-}
-```
+`total-recall code-quality plugin-check` passed, and `npm run test` passed all 33 tests. The installed CLI returned coverage and provider status, and a one-sample benchmark returned a 768-dimensional vector. `total-recall openwiki lint --json` reported zero broken links and zero orphaned pages, and the link graph confirmed that all 14 pages are reachable from the wiki index. [Repository verification](../workflows/verification.md)
 
-### Design Principles
-- **No templates**: All UI elements are custom-built for vector monitoring
-- **Tokenized styling**: Uses CSS custom properties exclusively
-- **Strict locality**: Never transmits embeddings off-device
-- **Accessibility**: 44px minimum touch targets, reduced motion support
+## Project documents
 
-## Development Phases
-
-### Phase 1: Design Documentation
-- Created `ui/DESIGN.md` with design tokens
-- Replaced raw hex codes with CSS variables
-- Implemented accessibility requirements
-
-### Phase 2: Coverage Gauge
-- Implemented SVG circular progress meter
-- Added fail-closed state rendering
-- Removed legacy 3-metric strip
-
-### Phase 3: Model Deck
-- Built structured model inventory display
-- Added latency benchmark meter
-- Removed terminal output text sinks
-
-### Phase 4: Validation
-- Implemented unit test suite
-- Verified record validator passes
-- Updated project tracker
-
-## Key Decisions
-
-1. **Core rules mirroring**: The plugin mirrors core embedding rules without importing core at runtime to:
-   - Maintain credential isolation
-   - Preserve strict local-only enforcement
-   - Match provider selection behavior
-
-2. **Coverage validation**: The card reconciles compatible vectors with vault contents to:
-   - Identify stale/mismatched rows
-   - Track missing embeddings
-   - Separate orphaned vectors
-
-3. **Benchmark integrity**: All measurements:
-   - Validate vector dimensions
-   - Use neutral input text
-   - Operate within time bounds
-
-## Project Status
-Current phase: **Live Visual Inspection & Release Gate**
-
-### Verification Milestones
-- ✔️ CLI behavior validated (EMB-B1-B3)
-- ✔️ Design tokens implemented (A-003)
-- ✔️ Accessibility requirements met (A-004)
-- ✔️ Template artifacts removed (A-001)
-- ✔️ Terminal elements replaced (A-002)
-
-### Pending Tasks
-- Final visual inspection across viewports
-- Bundle verification in staged install
-- Operator authorization for publication
-
-## Related Resources
-<!-- openwiki: broken internal link [../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_AUDIT.md] file "../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_AUDIT.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- [Audit Findings](../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_AUDIT.md)
-<!-- openwiki: broken internal link [../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md] file "../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- [Architecture Details](../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md)
-<!-- openwiki: broken internal link [../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_DEVELOPMENT_PLAN.md] file "../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_DEVELOPMENT_PLAN.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- [Development Plan](../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_DEVELOPMENT_PLAN.md)
-<!-- openwiki: broken internal link [../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md] file "../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- [Product Requirements](../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md)
-<!-- openwiki: broken internal link [../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md] file "../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- [Project Tracker](../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md)
+- [Audit findings](../../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_AUDIT.md)
+- [Product requirements](../../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PRD.md)
+- [Architecture](../../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md)
+- [Development plan](../../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_DEVELOPMENT_PLAN.md)
+- [Project tracker](../../docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_PROJECT_TRACKER.md)

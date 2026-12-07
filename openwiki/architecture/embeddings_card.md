@@ -1,91 +1,42 @@
 ---
+title: Embeddings Home Architecture
+description: How the native Embeddings Home reads plugin results and how the CLI selects a provider and measures index coverage.
 type: architecture
-title: Embeddings Card Architecture
-description: The Embeddings Card is a Total Recall interface for managing local embedding models, vector coverage, and benchmark data. It integrates with the Total Recall host system to provide real-time insights into vector indexing and model performance.
 tags: [embeddings, total-recall, architecture]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T20:58:57.103Z
-sources:
-  - id: openwiki-source-ca9eabc24825e6ff0edc2967
-    resource: repo://DESIGN.md
-  - id: openwiki-source-18253ad4a8236cc6651d86dd
-    resource: repo://docs/projects/in-progress/EMBEDDINGS_CARD/EMBEDDINGS_CARD_ARCHITECTURE.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-12T20:58:57.103Z" }
 ---
 
-# Embeddings Card Architecture
+# Embeddings Home Architecture
 
-## Overview
+## Home and host
 
-The Embeddings Card (`<tr-embeddings-card>`) is a Web Component that operates within an isolated iframe sandbox managed by Total Recall. It provides operators with real-time insights into local embedding models, vector coverage, and benchmark performance. The card communicates with the host system via `host.run()`, loading structured data directly from CLI operations.
+The native Home replaces the retired `tr-embeddings-card`. The manifest sets `ui.home` to `home` and registers that panel as `tr-embeddings-home` in `ui/home.js`. The manifest delegates session verification to the Auth plugin with `passkey` and `google-oauth2`. Its separate status declaration sets `command: status` and `refresh_seconds: 60`. Home loads its data on open and when the operator selects **Refresh**. [Plugin manifest](../../plugin.json), [Home data loading](../../ui/home.js#L58)
 
-## System Components
+Home uses `host.run` to read `status --json` and `models --json` concurrently. It accepts a parsed object, JSON object text, or a wrapper with that text in `stdout`. Status supplies provider details, the hosted fallback field, and coverage under `brain`. The model response supplies the roster. Home displays the error when a read or JSON parse throws. Benchmark and pull run from their controls, and a successful pull reloads status and models. [Home result handling](../../ui/home.js#L33)
 
-```mermaid
-flowchart TD
-    A[Total Recall Host] -->|host.run| B(Embeddings Card)
-    B --> C[Coverage Arc Gauge]
-    B --> D[Model Roster]
-    B --> E[Benchmark Meter]
-    B --> F[Invariant Badge]
-    A -->|SQLite| G[Vector Engine]
-    G --> H[embeddings.db]
-    G --> I[nomic-embed-text]
-```
+The manifest points to the root `DESIGN.md` for tokens. The Home grid uses `repeat(auto-fit, minmax(min(300px, 100%), 1fr))` so columns fit narrow containers. Fact labels and values have `min-width: 0`, and values use `overflow-wrap: anywhere` for long endpoints and model names. Buttons and inputs have a 44 px minimum height, and the stylesheet honors `prefers-reduced-motion`. [Design tokens](../../DESIGN.md), [Home stylesheet](../../ui/home.js#L279)
 
-### Key Components
+The package has one `ui-chunk:chunk` document per operation. Each names `home` as its panel and lists operation result paths using JSON pointers. The [status](../../ui/chunks/status.md), [models](../../ui/chunks/models.md), [coverage](../../ui/chunks/coverage.md), [benchmark](../../ui/chunks/benchmark.md), and [pull](../../ui/chunks/pull.md) chunks contain scriptless HTML. [Chunk contract tests](../../test/ui-home-chunks.test.mjs)
 
-1. **Brand Header**: Includes a typographic badge (`[VECTOR//SPACE]`), locality badge, and active model tag.
-2. **Coverage Arc Gauge**: An SVG gauge displaying the percentage of memory vault nodes indexed in vector space.
-3. **Model Weight Deck**: A grid of available local models showing name, context length, vector dimension, and download status.
-4. **Latency & Benchmark Meter**: A live counter measuring on-device vector projection speed.
+## Provider selection
 
-## Data Flow & Contract Parsing
+1. Normalize valid origins from `TR_OLLAMA_URL`, `OLLAMA_HOST`, and the default `http://127.0.0.1:11434` in that order, removing duplicates. A scheme-less value uses HTTP, and HTTP with no explicit port defaults to `11434`. Origins with credentials, a query, a fragment, or a non-root path are rejected.
+2. Probe `/api/tags` until an endpoint returns a successful response with a `models` array. That endpoint wins even if its list is empty or no model qualifies. The probe timeout is 2,500 ms per endpoint.
+3. Inspect each listed model with a `name` or `model` field using `POST /api/show` and a 5,000 ms timeout per model. Eligibility requires the declared `embedding` capability and a numeric `model_info["<family>.embedding_length"]` of 768, using the family from `details.family`.
+4. Choose an eligible `TR_OLLAMA_EMBED_MODEL` by exact name or by the name before its tag. Otherwise choose the smallest eligible model by reported size, treating an unreported size as `Number.MAX_SAFE_INTEGER`.
 
-The card queries coverage via:
+The handler mirrors provider rules in its own code and leaves hosted fallback to Total Recall and credential ownership to Auth. It reports the selected model as remote if the origin is non-loopback or if either the inventory or model description advertises `remote_host` or `remote_model`. The eligibility check uses capability and width, so a remote model can still be selected. Loopback checks recognize `localhost`, `::1`, and `127.*`. The shared HTTP helper rejects redirects. [Endpoint discovery](../../cli.mjs#L54), [Model selection and provider report](../../cli.mjs#L132)
 
-```javascript
-const coverage = await this.host.run('coverage', ['--json']);
-```
+## Index coverage
 
-The incoming JSON structure follows:
+The handler reads Markdown under the chosen brain's `memory-vault/`. It parses YAML front matter with the strict SSSS parser and parses front matter marked `json` with `JSON.parse`. It skips dot directories and `proposals/`, counts parse failures, and uses only `memory` and `plugin_record` nodes. It opens `memory-derived/embeddings.db` read-only through `node:sqlite` and reads `vault_embeddings`. [Vault loader](../../cli.mjs#L190), [SQLite coverage query](../../cli.mjs#L260)
 
-```typescript
-interface VectorCoverage {
-  percentage: number;
-  totalNodes: number;
-  embeddedNodes: number;
-  model: string;
-  dimensions: number;
-  locality: 'on-device' | 'remote';
-}
-```
+| Field | Meaning |
+| --- | --- |
+| `orphaned` | The stored slug has no active vault node. |
+| `mismatched` | The slug is active, but the row has invalid JSON or lacks an array of exactly 768 finite numbers. |
+| `stale` | The slug and vector are valid, but `content_sha256` is absent or differs from the current embedding text's SHA-256. |
+| `embedded` | The row has an active slug, a valid vector, and a current hash. |
+| `missing` | The active node lacks a row. |
+| `percent` | `embedded / vault_nodes` rounded to a whole percent, or `null` when the vault is empty or coverage is unavailable. |
 
-If operations fail, the interface renders fail-closed dashes (`—`) without fabricating mock figures.
-
-## Design System Tokens
-
-All styling binds directly to standard theme properties:
-- Background: `var(--bg-secondary, #07171d)`
-- Text Primary: `var(--text-primary, #ecfeff)`
-- Text Secondary: `var(--text-secondary, #67e8f9)`
-- Border Line: `var(--border, #164e63)`
-- Accent Brand: `var(--card-accent, #06b6d4)`
-- Success Tone: `var(--tone-ok, #10b981)`
-- Warning Tone: `var(--tone-warn, #f59e0b)`
-- Danger Tone: `var(--tone-danger, #ef4444)`
-
-All interactive elements maintain 44px minimum touch targets and respond to `prefers-reduced-motion` media queries.
-
-## CLI and Index Boundary
-
-The provider adapter reports endpoint identity, locality, authenticated availability, capabilities, and measured vector dimensions. The Total Recall index owner reports compatible nodes and stale or unreadable rows for the selected brain. The plugin combines these responses for CLI and card, while the vault remains the source of record.
-
-### Decision 2026-11-05: Mirror Core Rules, Do Not Import Core at Runtime
-
-Core's `ollama-embeddings.mjs` and `vault.mjs` import `logger.mjs`, which imports `config.mjs` and loads the auth owner. The plugin child must not unlock credentials to answer a read-only status, so the plugin mirrors these core rules, citing `total-recall-brain@3.42.1`.
-
----
-
-This page provides a comprehensive overview of the Embeddings Card architecture, ensuring operators and developers have a clear understanding of its components, data flow, and design considerations.
+The embedding text combines the title or slug with any category, tags, description, commands, and up to 2,000 characters of body text. Coverage groups current rows by stored model regardless of the selected provider model. The coverage field `model` is the first model after sorting those groups by descending count. Total Recall owns index rebuilds. [Embedding text and coverage](../../cli.mjs#L238)

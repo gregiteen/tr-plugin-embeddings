@@ -1,3 +1,11 @@
-# Files
+---
+title: Embeddings Architecture
+description: Find the current Embeddings Home architecture and the former Agent Runtime page.
+type: overview
+tags: [embeddings, architecture]
+---
 
-- [Embeddings Card Architecture](embeddings_card.md) - The Embeddings Card is a Total Recall interface for managing local embedding models, vector coverage, and benchmark data. It integrates with the Total Recall host system to provide real-time insights into vector indexing and model performance.
+# Embeddings Architecture
+
+- [Embeddings Home architecture](embeddings_card.md)
+- [Agent Runtime](agent-runtime.md)

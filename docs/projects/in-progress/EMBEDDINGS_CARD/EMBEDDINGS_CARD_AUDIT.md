@@ -10,7 +10,7 @@
 ---
 
 ## Process note
-None. Audit is written first before any subsequent documents or code modifications.
+Sections 1–14 and the November entries record historical snapshots. The [December reassessment](#documentation-and-bundle-reassessment-2026-12-05) records the current source inventory, discrepancies and acceptance gaps. The original audit status and commit apply to the October baseline.
 
 ## 1. Scope and method
 - **Request being audited for:** Eradicate legacy card template containing copied 3-box metric strips (`.telemetry-row`), terminal output text sinks (`#card-out` / `.terminal-deck`), missing `ui/DESIGN.md`, and raw CSS hex values. Replace with an authentic, purpose-built Vector Space & Semantic Coverage console.
@@ -178,3 +178,38 @@ The owner README is the explanation entry point. Its generated or previously mod
 The owner fixture supplies a disposable index and a loopback Ollama protocol endpoint. Live model performance and installed endpoint readiness were outside this check.
 
 Disposition: preserve the observed boundary and publish it alongside the runnable quick start. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification) and [captured output](../../../evidence/quickstart-cli.png).
+
+## Documentation and bundle reassessment (2026-12-05)
+
+Phase 1 reviewed the five project files, tracked OpenWiki pages, `cli.mjs`, `ui/home.js`, the five UI chunks, `DESIGN.md`, all four `test/*.test.mjs` files, plugin and package metadata, and the shipped skill. The owner checkout on `Gregorys-Mac-mini.local` was at `fbb9e28702373d4a5efb616cdbb8ff6471d34178`. Its working tree already contained edits to `.cursor/rules/total-recall.mdc`, `.cursorrules`, `package.json` and `package-lock.json`. The package diff updates the core development pin from 3.52.20 to 3.52.22 and the transitive Skill Manager pin from 1.2.4 to 1.2.6. The owner manifest, package and skill all declare 0.2.5. This reassessment used the named checkout and made no source changes.
+
+| ID | Priority | Evidence and disposition |
+| --- | --- | --- |
+| D-001 | P1 | The October inventory cites `src/engine.mjs`, `src/config.mjs` and `test/embeddings.test.mjs`. `total-recall git ls-files` shows no such files. The owner uses a single handler, `cli.mjs`, and has no `TR_EMBEDDINGS_LOCAL_ONLY` check. Use the current component and command inventory below. |
+| D-002 | P1 | The original card findings A-001–A-004 and the November card tasks describe a retired interface. `plugin.json` declares only the `tr-embeddings-home` panel, `ui/home.js` renders a textual coverage percentage and counts, and the tests assert that no card is registered. Carry viewport acceptance forward against Home. |
+| D-003 | P1 | The old `VectorCoverage` fields and card tokens disagree with `cli.mjs:332–350,485–501` and `ui/home.js:159–197,263–325`. Home consumes `status.brain` using `percent`, `embedded` and `vault_nodes`. The root design supplies tokens and the Home has explicit unavailable states. Document the actual JSON and token surfaces. |
+| D-004 | P1 | The old PRD permits a card registration and implies strict on-device behavior. `cli.mjs:150–170,387–445` reports a remote endpoint or upstream model as remote and hosted fallback as unknown. Benchmark requires a verified local model, and pull restricts its target to a configured loopback origin. Readiness of hosted auth remains outside the plugin. |
+| D-005 | P1 | The historical 0.1.2 refresh ticket lacks current bundle and installer acceptance criteria. The read-only core comparison below reports drift in the 0.2.5 bundle. Leave staged verification open until the refreshed artifact passes. |
+| D-006 | P2 | The November quick-start replay used SSSS 0.14.5. Current `package.json` pins 0.14.8. Preserve the original replay as historical evidence. |
+| D-007 | P2 | The 2026-11-05 decision used core 3.42.1. A fresh comparison against the staged 3.52.x artifact is open. Include endpoint discovery, model selection, vault parsing, content hashing and coverage, and record any intentional differences such as the plugin's local benchmark guards. |
+| D-008 | P2 | `.agent/skills/code-quality/config.json` declares `plugin-compliance` and `test`. `total-recall code-quality gate-status` reports two gates and a stale result. Prior full receipts establish a historical baseline only. Run both gates in the background on the Mac mini after the documentation lands. |
+| D-009 | P2 | Home CSS consumes `--<group>-<name>` variables with literal fallbacks. The four owner test files include source assertions and CLI fixtures, with no authenticated dashboard render or host token injection check. Verify computed tokens and render Home at 360, 768 and 1280 px. |
+| W-001 | P1 | All five project documents, including the PRD and Development Plan, exist in this checkout. From `openwiki/projects/embeddings_card.md`, `../docs/` resolves to `openwiki/docs/`. Use `../../docs/`. The workflow link also uses a directory relative to the wiki instead of the repository root. |
+| W-002 | P2 | The wiki quickstart links to nonexistent style and advanced guides and to an architecture index at the wrong relative path. Point readers to the existing overview and workflow. |
+| W-003 | P1 | `total-recall openwiki lint --json` reported 7 broken links and one orphan. `total-recall openwiki refresh --repo tr-plugin-embeddings --json` reported 10 commits since its generation marker (`2ce25e02`). The card pages still describe removed UI and JSON fields. Update the page text and re-ingest after reviewing the diff. The automated generation receipt requires the generator, which starts a Metaharness job. |
+
+### Current runtime and evidence boundaries
+
+- `plugin.json` registers five CLI operations and the native Home with Auth session verification. Home reads `status` and `models` on open or refresh. Benchmark and pull require an explicit action. The root `DESIGN.md` and five scriptless SSSS chunks ship with the Home.
+- `cli.mjs:36–169` selects a brain from the working directory or home and probes `TR_OLLAMA_URL`, `OLLAMA_HOST` and loopback for Ollama inventory. Selection uses declared embedding capability and 768-dimensional family metadata. The Auth owner handles hosted credentials. The plugin reports fallback state without opening the credential store.
+- `cli.mjs:173–307` parses vault nodes with the SSSS frontmatter dependency and reads `memory-derived/embeddings.db` with `node:sqlite` in read-only mode. Coverage reports current, stale, mismatched, orphaned and missing vectors against active slugs and content hashes. It groups current rows by stored model and does not filter them by the provider's selected model. Core owns index creation and rebuild.
+- `cli.mjs:387–482` issues a model pull only to the first configured loopback origin and rejects redirects, advertised upstream models and cloud names. Benchmark submits a fixed neutral input to `/api/embed` and validates one to twenty 768-dimensional finite vectors. The owner tests exercise these contracts against fixtures. They do not prove a real pull, dashboard behavior, or a fresh core install.
+- `total-recall code-quality report --runs` showed full Mini run `7f2a61a9-511c-4208-940b-a1b1108cee7a` at `7a9a07d` (exit 1, plugin compliance) and rerun `1cdfcab9-67a5-4e33-b002-7e9a408fdee3` at that revision with a dirty skill fix (exit 0, both gates). The tracker records 33 passing tests for that rerun. Neither receipt covers the current working-tree snapshot.
+
+### Core bundle and staging
+
+The owner has no bundle refresh or staging script. Read-only reference inspection used core checkout `38299f4419e2554cffb7f460f9b4b845b8120f22`. Core's `scripts/sync-scaffold-plugins.mjs` selects owner package files plus the lockfile, delegates copying and hashing to `src/core/scaffold-plugins.mjs`, and stores checksums in `scripts/scaffold-plugins.json`. The script intentionally strips `devDependencies` from the bundled `package.json`.
+
+From the owner checkout, `node ../total-recall/scripts/sync-scaffold-plugins.mjs --check --plugin embeddings --source /Users/gregoryiteen/github/tr-plugin-embeddings` exited 1. It reported two files to update (`embeddings/package-lock.json`, `embeddings/skills/embeddings/SKILL.md`) and a stale `scripts/scaffold-plugins.json` pin. The bundled skill is 0.2.0. The bundled lockfile has top-level SSSS 0.14.8 and dev core 3.52.16, whose own dependencies reference SSSS 0.14.6. SHA-256 comparison matched owner `cli.mjs` (`5930c35c…`), `plugin.json` (`13edbbcc…`), `DESIGN.md` (`e302093e…`) and `ui/home.js` (`63f5a108…`) to the scaffold. The `ui/` trees also matched by recursive comparison. Core owns the refresh and pin update.
+
+Core's `scripts/verify-harness-install.mjs` stages a core tarball in a temporary prefix, reuses the locked dependency tree, initializes a disposable home and checks installation behavior and vault preservation. It does not exercise all Embeddings operations. Acceptance requires the staged core CLI and its bundled installer, with the Embeddings install source and outputs recorded explicitly. The installed owner release and a directly imported handler do not establish that evidence. Full gates, staged bundle behavior, a fresh bundled consumer, a permitted real pull and live Home rendering remain open.

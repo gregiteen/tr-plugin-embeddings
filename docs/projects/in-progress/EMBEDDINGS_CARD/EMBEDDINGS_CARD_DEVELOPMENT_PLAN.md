@@ -4,61 +4,33 @@
 > **Kanban State**: 🏗️ In Progress
 > **Author**: Antigravity
 > **Date**: 2026-10-25
-> **Based on audit**: `EMBEDDINGS_CARD_AUDIT.md` (Complete, `b638cb2ff51e0e7598f3bbda8e24fde1fde54bf8`)
+> **Based on audit**: [December reassessment](EMBEDDINGS_CARD_AUDIT.md#documentation-and-bundle-reassessment-2026-12-05)
 
 ---
 
-## 1. Plan Overview
-This plan implements the complete architectural overhaul of `tr-embeddings-card`, resolving findings A-001 through A-004 across four phases.
+## Documentation reconciliation
 
-## 2. Phased Execution
+1. Record the source inventory, documentation disagreements and existing release evidence in the audit with no runtime changes.
+2. Reconcile the PRD, Architecture, Development Plan and Tracker with the native Home. Update OpenWiki's page content and relative links. Review the documentation diff, lint the links, ingest into the project brain, then verify retrieval.
+3. Have the harness land the reviewed documentation through the repository's Total Recall git path. Verify the documentation commit on the remote before starting the bundle work. Preserve the separate working-tree edits and existing operator approvals.
 
-### CLI and index prerequisites (EMB-B1–B3)
+## Staged bundle verification
 
-1. Align status with actual provider selection, locality and shared auth. Verify missing and remote cases with disposable configuration.
-2. Compare compatible coverage with the core index on a disposable brain containing missing, mismatched and stale vectors. Verify recovery through the supported index command.
-3. Exercise one actual local embedding and benchmark, explicit pull target and configured timeouts. Verify JSON exits and package/install behavior before accepting the gauge and controls.
+**First open task:** Verify the refreshed core bundle in a staged install (REL-1–REL-3).
 
-For EMB-B1 and EMB-B3, verify a loopback server advertising an upstream model, a redirect from loopback and an unreachable configured pull target. The CLI must report upstream inference as remote and fail before sending benchmark input or downloading to another target. Use the existing local provider for one non-mutating benchmark. A real pull remains a separate write acceptance step.
+1. On the Mac mini, record the owner revision, scoped dirty files, core source or tarball identity, Node version and SSSS resolution. Start `total-recall code-quality run --tier full --json` in the background and join it. Record the real exit, gate results and test count. Review the package with `npm pack --dry-run --ignore-scripts --json` and reconcile the manifest, skill, Home, root design, chunks and runtime dependency.
+2. From the named owner checkout, run `node ../total-recall/scripts/sync-scaffold-plugins.mjs --check --plugin embeddings --source "$PWD"`. Require zero drift against the intended owner release source. If the copy or pin is stale, record the files and require the refreshed artifact from core. The refresh writes in the core repository and requires that repository's release path.
+3. Use the core tarball staging procedure in `scripts/verify-harness-install.mjs` as the reference for an isolated prefix, clean home and shared locked dependencies. Starting with no linked owner, run the staged CLI's `init --yes` and verify that the default Embeddings install came from its scaffold. To exercise explicit install after init, use `plugin install embeddings --replace` only inside that disposable home. Confirm the reported bundled origin, installed metadata, file hashes and dependency resolution.
+4. Through the staged CLI, verify `embeddings --help`, `status --json`, `models --json`, `coverage --json` and `benchmark --count 1 --json` against a disposable brain and controlled local endpoint. Check the expected fields, coverage counts, 768-dimensional benchmark and exit codes. Exercise unavailable endpoint and invalid pull paths without a real download. A successful fixture pull, if run, proves only the client contract. Record actual results and remove temporary fixtures.
+5. Review any owner fix at its source, rerun affected checks and the full gates, and record work in the tracker. Mark the staged task complete only when the intended refreshed bundle and all acceptance checks pass. Land and, when authorized, version, publish, propagate and verify any release change using the repository's approved path.
 
-### Native Home and SSSS UI chunks (H-001–H-006)
+## Final verification
 
-1. Author root `DESIGN.md` with frontmatter tokens and replace `ui/DESIGN.md` with a pointer to it. Set `ui.design_tokens: "DESIGN.md"` and add `DESIGN.md` to package `files`.
-2. Write `ui/home.js` (`tr-embeddings-home`) by hand. Register it as `ui.elements` `home` (`kind: panel`) and set `ui.home: "home"`.
-3. Write `ui/chunks/{status,models,coverage,benchmark,pull}.md` by hand, one file at a time, using only verified output paths.
-4. Declare `auth` in `plugin.json`.
-5. Remove the card's fabricated values (H-005), keeping its registration and test-asserted structure.
-6. Add `test/ui-home-chunks.test.mjs`, covering the chunk format, operation and data-path validity, scriptless bodies, and the Home and manifest wiring.
-7. Gates for the parent on the Mac mini: `npm test`, the record validator with `--manifest --scaffold`, `npm pack --dry-run --ignore-scripts`, and a host render of the Home at 360, 768 and 1280 px.
+1. Recheck the November mirroring decision against the target core 3.52.x version (D-007). Compare provider discovery and selection, vault parsing, text hashing and usable coverage. Preserve the runtime credential boundary.
+2. Exercise Home through the authenticated host at 360, 768 and 1280 px. Verify computed token variables, controls, responsive overflow, keyboard focus, reduced motion and coverage against actual CLI output (D-009).
+3. Verify a clean consumer of the released core bundle through the supported installer. Run a real model pull only with permission for the named model and target. Record fixture, live service and release evidence separately.
+4. Keep the project in progress until the audit, requested work, full suite and final verification are complete and operator approvals are satisfied.
 
-### Phase 1: Design Documentation & Tokenization (Audit Fixes A-003, A-004)
-- Author `ui/DESIGN.md` establishing domain tokens, brand palette, and layout principles.
-- Declare the `--face-*` custom property block in `ui/card.js`, eliminating 14 raw hex literals.
-- Bind dashboard custom properties (`--text-primary`, `--border`, `--card-accent`, `--tone-ok`, `--tone-danger`, `--tone-warn`).
-- Implement `prefers-reduced-motion` media queries and 44px minimum touch targets.
+## Historical implementation
 
-### Phase 2: Bespoke Coverage Arc Gauge (Audit Fix A-001)
-- Strip `.telemetry-row` 3-metric strip completely.
-- Build the bespoke circular SVG arc gauge rendering live vault embedding coverage.
-- Render fail-closed `—` characters when coverage figures are uncomputed.
-
-### Phase 3: Model Weight Deck & Benchmark Meter (Audit Fix A-002)
-- Eradicate `<pre id="card-out">` and terminal output text sinks.
-- Build the structured Model Weight Deck displaying on-device models and vector dimensions.
-- Implement live benchmark latency meter measuring calculation duration.
-
-### Phase 4: Final Testing & Validation
-- Add unit test suite verifying custom element definition, template elimination, and gauge rendering.
-- Run `npm test` verifying all 11+ unit tests pass.
-- Run `record.mjs` verifying zero errors and zero card warnings.
-- Update Project Tracker Action Log with verification evidence.
-
-## EMB-RETIRE · Legacy card retirement
-
-Remove the legacy registrations, unused card and pointer, and card-specific tests. Run the owner test suite, candidate manifest and Home recorder, and offline package listing.
-
-## DOCS-QS-01 — Quick-start verification plan
-
-1. Read the manifest, command help, and owner implementation.
-2. Run the selected local CLI or isolated fixture and record its output and exit status.
-3. Link the quick start and one shared capture, then verify all added relative links and whitespace. The [Quick start and screenshot](../../../QUICKSTART.md#local-verification) carries the outcome.
+The legacy card redesign, its retirement, and the quick-start walkthrough are recorded in the [project tracker](EMBEDDINGS_CARD_PROJECT_TRACKER.md#action-log). The owner guide preserves its original [fixture evidence](../../../QUICKSTART.md#local-verification).

@@ -1,3 +1,10 @@
-# Files
+---
+title: Embeddings Projects
+description: Find the Embeddings Home project's requirements and verification records.
+type: overview
+tags: [embeddings, projects]
+---
 
-- [Embeddings Card Project](embeddings_card.md) - Documentation of the architecture, development, and tracking for the Total Recall plugin's vector embeddings monitoring card.
+# Embeddings Projects
+
+- [Embeddings Home project](embeddings_card.md)

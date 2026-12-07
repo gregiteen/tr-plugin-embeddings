@@ -1,15 +1,17 @@
 ---
 okf_version: "0.2"
+title: Embeddings OpenWiki
+description: Find the Embeddings plugin's operator guides, architecture, project records, and shipped skill.
+type: overview
+tags: [embeddings, total-recall, openwiki]
 ---
 
-# Files
+# Embeddings OpenWiki
 
-- [OpenWiki Quickstart](quickstart.md) - A step-by-step guide to understanding and using OpenWiki, the knowledge graph and documentation system integrated with Total Recall.
+Start with the [Quickstart](quickstart.md) to inspect an existing index and find the model operations.
 
-# Directories
-
-- [architecture](architecture/)
-- [concepts](concepts/)
-- [projects](projects/)
-- [skills](skills/)
-- [workflows](workflows/)
+- [Concepts](concepts/index.md)
+- [Architecture](architecture/index.md)
+- [Workflows](workflows/index.md)
+- [Skills](skills/index.md)
+- [Projects](projects/index.md)
